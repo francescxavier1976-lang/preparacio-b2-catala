@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova diagnòstica B2</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#dcd8cf;
+  --accent:#9b2c2c; --accent-ink:#ffffff; --accent-soft:#f6e7e3;
+  --ok:#1f7a45; --ok-soft:#e3f3e9; --ko:#b3261e; --ko-soft:#fbe6e4;
+  --c:#c2410c; --p:#047857; --cp:#7c3aed; --n:#1d4ed8; --b:#6b7280;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16181c; --card:#1f2228; --ink:#eceef1; --muted:#a3a9b3; --line:#343841;
+    --accent:#e0726a; --accent-ink:#16181c; --accent-soft:#3a2523;
+    --ok:#5cc58a; --ok-soft:#1c3226; --ko:#f2857c; --ko-soft:#3d2321;
+    --c:#fb923c; --p:#34d399; --cp:#a78bfa; --n:#7aa2ff; --b:#9ca3af;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:12px 16px 80px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+header.top h1{font-size:1rem;margin:0;letter-spacing:.01em}
+header.top .sub{font-size:.8rem;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-bottom:14px}
+h2{font-size:1.2rem;margin:0 0 6px}
+h3{font-size:1rem;margin:16px 0 8px}
+.instr{color:var(--muted);font-size:.93rem;margin:0 0 12px}
+.text{font-size:1.02rem;line-height:2.15;white-space:pre-line}
+input.gap{font:inherit;font-size:1rem;border:0;border-bottom:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:4px 4px 0 0;padding:0 4px;text-align:center;width:3.1em;line-height:1.5}
+input.gap.wide{width:8.5em}
+input.gap:focus{outline:2px solid var(--accent);outline-offset:1px}
+select.sel{font:inherit;font-size:.95rem;border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:1px 4px;max-width:9.5em}
+.num{font-size:.7em;font-weight:700;color:var(--accent);vertical-align:super;margin-left:1px}
+.ok-f{background:var(--ok-soft)!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:600}
+.ko-f{background:var(--ko-soft)!important;border-color:var(--ko)!important;color:var(--ko)!important;font-weight:600;text-decoration:line-through}
+.blank-f{background:var(--ko-soft)!important;border-color:var(--ko)!important}
+ol.items{list-style:none;padding:0;margin:0}
+ol.items>li{padding:12px 0;border-top:1px solid var(--line)}
+ol.items>li:first-child{border-top:0}
+.inum{display:inline-block;min-width:1.6em;font-weight:700;color:var(--accent)}
+.orig{font-style:italic}
+.task{font-size:.85rem;color:var(--muted);margin:2px 0 6px}
+.frame{line-height:2.1}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--card)}
+.opt input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.opt.sel-on{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrongpick{border-color:var(--ko);background:var(--ko-soft)}
+.letter{font-weight:700;color:var(--muted);width:1.2em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;font-size:.98rem;border-radius:10px;padding:11px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grow{flex:1}
+.fb{margin-top:14px;border-top:2px solid var(--line);padding-top:10px}
+.fb h3{margin-top:4px}
+.fbi{padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.fbi:last-child{border-bottom:0}
+.mark{font-weight:700;margin-right:4px}
+.mark.y{color:var(--ok)} .mark.n{color:var(--ko)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;color:#fff;vertical-align:1px;margin-left:4px;white-space:nowrap}
+.t-c{background:var(--c)} .t-p{background:var(--p)} .t-cp{background:var(--cp)} .t-n{background:var(--n)} .t-b{background:var(--b)}
+@media (prefers-color-scheme: dark){.tag{color:#111}}
+.why{color:var(--muted)}
+.score-big{font-size:2.6rem;font-weight:800;line-height:1;margin:6px 0}
+.score-big small{font-size:1rem;color:var(--muted);font-weight:600}
+table.res{width:100%;border-collapse:collapse;font-size:.9rem}
+table.res td{padding:5px 2px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.res td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;width:4.2em}
+.mini{height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:60px}
+.mini>i{display:block;height:100%;background:var(--accent)}
+.mini.g>i{background:var(--ok)}
+td.barcell{width:34%}
+.legend{font-size:.8rem;color:var(--muted);margin-top:10px}
+.muted{color:var(--muted)}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600}
+ul.plain{padding-left:1.1em;margin:6px 0}
+details summary{cursor:pointer;font-weight:600}
+.hide{display:none}
+@media (min-width:560px){ .opts{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Prova diagnòstica · Català B2</h1>
+    <div class="sub" id="stepLabel">Gramàtica i vocabulari</div>
+    <div class="bar"><i id="barFill"></i></div>
+  </header>
+  <main id="app"></main>
+</div>
+<script>
+// Dades de la prova diagnòstica B2. Font única per a l'HTML i el PDF.
+const TAGS = {
+  C:  { label: 'Castellà', cls: 't-c' },
+  P:  { label: 'Portuguès', cls: 't-p' },
+  CP: { label: 'Castellà i portuguès', cls: 't-cp' },
+  N:  { label: 'Norma', cls: 't-n' },
+  B:  { label: 'Sense resposta', cls: 't-b' }
+};
+
+const AMB = {
+  acc:  'Accentuació i dièresi',
+  graf: 'Grafies (ss, ny, ll, ç, tj, l·l)',
+  gn:   'Gènere i nombre',
+  pron: 'Pronoms febles',
+  verb: 'Verbs (temps, mode, perífrasis, ser/estar)',
+  prep: 'Preposicions, connectors i relatius',
+  lex:  'Lèxic, frases fetes i falsos amics',
+  der:  'Derivació'
+};
+
+const PARTS = [
+  {
+    id: 'p1', num: 1, title: 'Ortografia',
+    instr: 'Completa les paraules del text. Escriu la lletra o les lletres que falten. Si hi falta una vocal, escriu-la amb l\'accent o la dièresi que calgui (al mòbil, mantén premuda la vocal per triar-ne l\'accent).',
+    kind: 'textgap',
+    text: 'Fa tres anys que visc a Flix. Cada matí, abans d\'anar a treballar, prenc un caf{1} amb la meva ve{2}na, la Rosa. Ella coneix tota la hist{3}ria del poble i, encara que sempre va amb pre{4}a, troba temps per explicar-me-la. Diu que soc molt inte{5}igent, per{6} que encara barrejo massa el castellà i el portuguès. M\'agrada molt la seva compa{7}ia. La seva fi{8}a, que viu a Tarragona, tamb{9} ve a veure\'ns sovint. Els diumenges passegem per la pla{10}a i després anem a mirar les aig{11}es de l\'Ebre. L\'estiu que ve volem via{12}ar plegades a Salvador de Bahia.',
+    items: [
+      { n: 1, amb: 'acc', ok: ['è'], word: 'cafè', def: 'N',
+        why: 'Cafè és aguda acabada en vocal i porta accent. La e és oberta: accent greu (è).',
+        wrong: { 'é': ['CP', 'En castellà i en portuguès és «café», amb accent agut. En català la e és oberta: cafè.'],
+                 'e': ['N', 'Les paraules agudes acabades en vocal porten accent.'] } },
+      { n: 2, amb: 'acc', ok: ['ï'], word: 'veïna', def: 'N',
+        why: 'La dièresi indica que la e i la i són síl·labes diferents (ve-ï-na).',
+        wrong: { 'í': ['P', 'En portuguès el hiat es marca amb accent agut (saída). En català es marca amb dièresi: veïna.'],
+                 'i': ['N', 'Sense dièresi, «ei» es llegiria com un diftong.'] } },
+      { n: 3, amb: 'acc', ok: ['ò'], word: 'història', def: 'N',
+        why: 'Plana acabada en vocal: porta accent. La o és oberta: accent greu (ò).',
+        wrong: { 'ó': ['P', 'En portuguès és «história», amb accent agut. En català la o és oberta: història.'],
+                 'o': ['C', 'En castellà «historia» no porta accent; en català sí.'] } },
+      { n: 4, amb: 'graf', ok: ['ss'], word: 'pressa', def: 'N',
+        why: 'Entre vocals, la essa sorda s\'escriu amb ss. «Presa» (amb s sonora) és una altra paraula.',
+        wrong: { 's': ['N', '«Presa» vol dir captura o embassament. Tenir pressa s\'escriu amb ss (s sorda).'] } },
+      { n: 5, amb: 'graf', ok: ['l·l'], word: 'intel·ligent', def: 'N',
+        why: 'Intel·ligent porta ela geminada (l·l).',
+        wrong: { 'l': ['CP', 'En castellà i en portuguès és «inteligente», amb una sola l. En català: intel·ligent.'],
+                 'll': ['N', 'No és ll, sinó l·l (ela geminada, amb punt volat).'] } },
+      { n: 6, amb: 'acc', ok: ['ò'], word: 'però', def: 'N',
+        why: 'Però és aguda acabada en vocal i la o és oberta: accent greu.',
+        wrong: { 'o': ['C', 'En castellà «pero» no porta accent. En català: però.'],
+                 'ó': ['N', 'La o de però és oberta: accent greu (ò).'] } },
+      { n: 7, amb: 'graf', ok: ['ny'], word: 'companyia', def: 'N',
+        why: 'El so nasal palatal s\'escriu ny.',
+        wrong: { 'nh': ['P', 'En portuguès s\'escriu nh (companhia). En català: ny.'],
+                 'ñ':  ['C', 'La ñ és castellana. En català: ny.'],
+                 'n':  ['N', 'El so nasal palatal s\'escriu ny.'] } },
+      { n: 8, amb: 'graf', ok: ['ll'], word: 'filla', def: 'N',
+        why: 'El so lateral palatal s\'escriu ll.',
+        wrong: { 'lh': ['P', 'En portuguès s\'escriu lh (filha). En català: ll.'],
+                 'l':  ['N', 'Filla s\'escriu amb ll.'] } },
+      { n: 9, amb: 'acc', ok: ['é'], word: 'també', def: 'N',
+        why: 'També és aguda acabada en vocal i la e és tancada: accent agut (é).',
+        wrong: { 'è': ['N', 'La e de també és tancada: accent agut (é).'],
+                 'e': ['N', 'Les paraules agudes acabades en vocal porten accent.'] } },
+      { n: 10, amb: 'graf', ok: ['ç'], word: 'plaça', def: 'N',
+        why: 'La essa sorda davant de a, o, u pot ser ç (plaça). Aquí el portuguès («praça») t\'ajuda.',
+        wrong: { 'z':  ['C', 'En castellà és «plaza». En català: plaça, amb ç.'],
+                 's':  ['N', 'Entre vocals, una s sola sona sonora (casa). Plaça s\'escriu amb ç.'],
+                 'ss': ['N', 'Plaça s\'escriu amb ç.'] } },
+      { n: 11, amb: 'acc', ok: ['ü'], word: 'aigües', def: 'N',
+        why: 'La dièresi fa sonar la u entre g i e (aigües).',
+        wrong: { 'u': ['N', 'Sense dièresi, «gue» sonaria com a «ge» de guerra.'] } },
+      { n: 12, amb: 'graf', ok: ['tj'], word: 'viatjar', def: 'N',
+        why: 'Viatjar s\'escriu amb tj (de viatge).',
+        wrong: { 'j': ['CP', 'En castellà i en portuguès és «viajar». En català: viatjar, amb tj.'],
+                 'g': ['N', 'Davant de a, aquest so s\'escriu tj o j, mai g. Viatjar, com viatge.'] } }
+    ]
+  },
+  {
+    id: 'p2', num: 2, title: 'Flexió de gènere i nombre',
+    instr: 'Escriu la forma femenina o plural de la paraula destacada.',
+    kind: 'list',
+    items: [
+      { n: 1, amb: 'gn', prompt: 'un home <b>pobre</b> → una dona {g}', ok: ['pobra'], word: 'pobra', def: 'N',
+        why: 'Pobre fa el femení en -a: pobra.',
+        wrong: { 'pobre': ['CP', 'En castellà i en portuguès «pobre» no varia. En català el femení és pobra.'] } },
+      { n: 2, amb: 'gn', prompt: 'un <b>actor</b> famós → una {g} famosa', ok: ['actriu'], word: 'actriu', def: 'N',
+        why: 'El femení d\'actor és actriu.',
+        wrong: { 'actriz': ['C', 'Actriz és castellà. En català: actriu.'],
+                 'atriz':  ['P', 'Atriz és portuguès. En català: actriu.'],
+                 'actora': ['N', 'El femení d\'actor és actriu.'] } },
+      { n: 3, amb: 'gn', prompt: 'un <b>examen</b> difícil → uns {g} difícils', ok: ['exàmens'], word: 'exàmens', def: 'N',
+        why: 'En plural és plana acabada en -ens i porta accent: exàmens.',
+        wrong: { 'examens':   ['N', 'Plana acabada en -ens: porta accent (exàmens).'],
+                 'exámenes':  ['C', 'Exámenes és castellà. En català: exàmens.'],
+                 'examenes':  ['C', 'Aquest plural en -es és castellà. En català: exàmens.'],
+                 'exames':    ['P', 'Exames és portuguès. En català: exàmens.'] } },
+      { n: 4, amb: 'gn', prompt: 'una <b>mà</b> freda → unes {g} fredes', ok: ['mans'], word: 'mans', def: 'N',
+        why: 'En plural recupera la n: mà → mans (com pa → pans).',
+        wrong: { 'manos': ['C', 'Manos és castellà. En català: mans.'],
+                 'mãos':  ['P', 'Mãos és portuguès. En català: mans.'],
+                 'mas':   ['N', 'En plural recupera la n: mans.'],
+                 'màs':   ['N', 'En plural recupera la n: mans.'] } },
+      { n: 5, amb: 'gn', prompt: 'un dia <b>trist</b> → uns dies {g}', ok: ['tristos', 'trists'], word: 'tristos (o trists)', def: 'N',
+        why: 'Els acabats en -st fan el plural en -os: tristos (també s\'admet trists).',
+        wrong: { 'tristes': ['CP', 'En castellà i en portuguès és «tristes». En català: tristos (o trists).'] } },
+      { n: 6, amb: 'gn', prompt: 'un nen <b>feliç</b> → una nena {g}', ok: ['feliç'], word: 'feliç', def: 'N',
+        why: 'Feliç és invariable en gènere: un nen feliç, una nena feliç.',
+        wrong: { 'feliça': ['N', 'Feliç no canvia en femení.'],
+                 'feliz':  ['C', 'Feliz és castellà (i portuguès). En català: feliç.'] } }
+    ]
+  },
+  {
+    id: 'p3', num: 3, title: 'Tria l\'opció correcta',
+    instr: 'Llegeix el correu i tria l\'opció correcta per a cada buit.',
+    kind: 'textsel',
+    text: 'Hola, Marta:\n\nCom va tot? Fa molt de temps que no {1} veiem! Ara visc {2} Flix i treballo en una botiga de roba. La botiga {3} a la plaça, al costat de l\'ajuntament. La feina m\'agrada, {4} cada dia {5} llevar-me a les sis.\n\nAhir {6} a Móra d\'Ebre amb la Rosa, la veïna amb {7} prenc el cafè cada matí. Al mercat venien coca de recapte i, com que sé que t\'agrada tant, {8} vaig comprar una per a tu.\n\nPer cert, em vas dir que volies venir a la festa major. Encara {9} tens pensat? Quan {10} a Flix, la tastarem juntes.\n\nUna abraçada!',
+    items: [
+      { n: 1, amb: 'pron', why: 'Pronom de primera persona del plural davant del verb: ens veiem.',
+        opts: [ { t: 'nos', tag: 'CP', w: '«Nos vemos» és castellà i portuguès. En català: ens veiem.' },
+                { t: 'ens', ok: true },
+                { t: 'se', tag: 'N', w: 'Se és de tercera persona. Nosaltres: ens.' } ] },
+      { n: 2, amb: 'prep', why: 'Davant de nom de població, la preposició és a: visc a Flix.',
+        opts: [ { t: 'a', ok: true },
+                { t: 'en', tag: 'C', w: '«Vivo en Flix» és castellà. En català: visc a Flix.' },
+                { t: 'em', tag: 'P', w: '«Moro em Flix» és portuguès. En català: visc a Flix.' } ] },
+      { n: 3, amb: 'verb', why: 'Per situar una cosa en un lloc, l\'estàndard fa servir ser: la botiga és a la plaça.',
+        opts: [ { t: 'està', tag: 'CP', w: '«Está en la plaza / está na praça» és la construcció castellana i portuguesa. En estàndard: és a la plaça.' },
+                { t: 'hi està', tag: 'N', w: 'No cal hi: el lloc ja hi és (a la plaça).' },
+                { t: 'és', ok: true } ] },
+      { n: 4, amb: 'prep', why: 'Tot i que introdueix una concessió: m\'agrada, tot i que he de matinar.',
+        opts: [ { t: 'doncs', tag: 'C', w: 'Fer servir doncs com «pues» (causa) és un castellanisme. Doncs indica conseqüència.' },
+                { t: 'tot i que', ok: true },
+                { t: 'malgrat', tag: 'N', w: 'Davant d\'un verb conjugat cal dir malgrat que, no malgrat sol.' } ] },
+      { n: 5, amb: 'verb', why: 'Obligació: haver de + infinitiu (he de llevar-me).',
+        opts: [ { t: 'he de', ok: true },
+                { t: 'tinc que', tag: 'C', w: '«Tengo que» és castellà. En català: he de.' },
+                { t: 'dec', tag: 'P', w: 'Fals amic: en portuguès «devo» és obligació, però en català deure + infinitiu és probabilitat (deu ser tard).' } ] },
+      { n: 6, amb: 'verb', why: 'Amb ahir, el temps adequat és el passat perifràstic: vaig anar.',
+        opts: [ { t: 'fui', tag: 'CP', w: 'Fui és castellà i portuguès. En català: vaig anar.' },
+                { t: 'he anat', tag: 'N', w: 'El perfet (he anat) és per a un temps que encara dura (avui, aquesta setmana). Amb ahir: vaig anar.' },
+                { t: 'vaig anar', ok: true } ] },
+      { n: 7, amb: 'prep', why: 'Després de preposició i referit a persona: amb qui (o amb la qual).',
+        opts: [ { t: 'que', tag: 'N', w: 'Després de preposició no es fa servir que àton: amb qui o amb la qual.' },
+                { t: 'qui', ok: true },
+                { t: 'la que', tag: 'C', w: '«Con la que» és castellà. En català: amb qui o amb la qual.' } ] },
+      { n: 8, amb: 'pron', why: 'En substitueix un complement indeterminat amb quantitat: en vaig comprar una.',
+        opts: [ { t: 'en', ok: true },
+                { t: 'la', tag: 'CP', w: 'Ni el castellà ni el portuguès tenen pronom en. Quan hi ha una quantitat (una), cal en.' },
+                { t: 'ne', tag: 'N', w: 'Ne és la forma oral; davant del verb s\'escriu en.' } ] },
+      { n: 9, amb: 'pron', why: 'Ho substitueix una idea o una frase (venir a la festa major).',
+        opts: [ { t: 'lo', tag: 'C', w: '«Lo» neutre és castellà. En català: ho.' },
+                { t: 'el', tag: 'N', w: 'El substitueix un nom masculí. Per a una idea sencera: ho.' },
+                { t: 'ho', ok: true } ] },
+      { n: 10, amb: 'verb', why: 'Quan + futur demana present de subjuntiu: quan vinguis.',
+        opts: [ { t: 'vens', tag: 'N', w: 'Quan parlem del futur, quan va amb subjuntiu: quan vinguis.' },
+                { t: 'vinguis', ok: true },
+                { t: 'vindràs', tag: 'P', w: 'El portuguès hi fa servir el futur de subjuntiu (quando vieres). En català: quan vinguis.' } ] }
+    ]
+  },
+  {
+    id: 'p4', num: 4, title: 'Transformació de frases',
+    instr: 'Transforma la frase seguint la indicació. Escriu només el que falta.',
+    kind: 'list',
+    items: [
+      { n: 1, amb: 'pron', orig: 'Vaig a la piscina cada dimarts.', task: 'Substitueix «a la piscina» per un pronom.',
+        prompt: '{g} vaig cada dimarts.', ok: ['hi'], word: 'Hi vaig cada dimarts.', def: 'N',
+        why: 'Hi substitueix el complement de lloc.',
+        wrong: { 'la': ['N', 'La substitueix un complement directe. Per al lloc: hi.'],
+                 'allà': ['N', 'Cal un pronom feble: hi.'] } },
+      { n: 2, amb: 'pron', orig: 'Porta les claus a la teva mare.', task: 'Substitueix «les claus» i «a la teva mare» per pronoms.',
+        prompt: 'Porta-{g}.', ok: ['les-hi', 'porta-les-hi'], word: 'Porta-les-hi.', def: 'N',
+        why: 'Les (les claus) + hi (a la teva mare). Darrere de l\'imperatiu, units amb guionets: porta-les-hi.',
+        wrong: { 'les hi':  ['N', 'Darrere del verb, els pronoms van units amb guionets: porta-les-hi.'],
+                 'les-li':  ['N', 'En la combinació amb les, el pronom li es converteix en hi: les-hi.'],
+                 'li-les':  ['N', 'L\'ordre és les + hi: porta-les-hi.'],
+                 'se-les':  ['C', '«Llévaselas» és castellà (se las). En català: porta-les-hi.'],
+                 'les-lhe': ['P', 'Lhe és portuguès. En català: porta-les-hi.'] } },
+      { n: 3, amb: 'verb', orig: 'Vosaltres us heu d\'asseure aquí.', task: 'Passa-ho a imperatiu.',
+        prompt: '{g} aquí!', ok: ['asseieu-vos'], word: 'Asseieu-vos aquí!', def: 'N',
+        why: 'Imperatiu de vosaltres (asseieu) amb el pronom darrere i guionet (-vos).',
+        wrong: { 'sentiu-vos': ['C', '«Sentaos» és castellà. En català: asseieu-vos.'],
+                 'asseieu-us': ['N', 'Darrere del verb, us passa a -vos: asseieu-vos.'],
+                 'us asseieu': ['N', 'Amb l\'imperatiu, el pronom va darrere: asseieu-vos.'],
+                 'asseieu vos': ['N', 'Cal guionet: asseieu-vos.'] } },
+      { n: 4, amb: 'verb', orig: 'La Rosa em diu: «Demà vindré a casa teva».', task: 'Passa-ho a estil indirecte en passat.',
+        prompt: 'La Rosa em va dir que l\'endemà {g} a casa meva.', ok: ['vindria'], word: 'vindria', def: 'N',
+        why: 'En estil indirecte amb el verb introductor en passat, el futur passa a condicional: vindria.',
+        wrong: { 'vindrà':  ['N', 'Amb «em va dir», el futur passa a condicional: vindria.'],
+                 'vendria': ['C', '«Vendría» és castellà. En català: vindria.'],
+                 'viria':   ['P', '«Viria» és portuguès. En català: vindria.'] } },
+      { n: 5, amb: 'verb', orig: 'Si tinc temps, aniré al mercat.', task: 'Transforma-la en una condició hipotètica.',
+        prompt: 'Si {g} temps, aniria al mercat.', ok: ['tingués'], word: 'tingués', def: 'N',
+        why: 'Condició hipotètica: si + imperfet de subjuntiu (tingués) i condicional (aniria).',
+        wrong: { 'tindria':  ['N', 'Darrere de si condicional no es posa condicional: si tingués.'],
+                 'tingues':  ['N', 'Imperfet de subjuntiu: tingués, amb accent.'],
+                 'tenia':    ['N', 'Cal imperfet de subjuntiu: tingués.'],
+                 'tuviera':  ['C', '«Tuviera» és castellà. En català: tingués.'],
+                 'tivesse':  ['P', '«Tivesse» és portuguès. En català: tingués.'] } },
+      { n: 6, amb: 'verb', orig: 'Tu vens a la festa.', task: 'Comença amb «Espero que...».',
+        prompt: 'Espero que {g} a la festa.', ok: ['vinguis', 'vingues'], word: 'vinguis (també vingues)', def: 'N',
+        why: 'Esperar que demana present de subjuntiu: vinguis (vingues és la forma occidental, també correcta).',
+        wrong: { 'vens':    ['N', 'Esperar que demana subjuntiu: vinguis.'],
+                 'vindràs': ['N', 'Esperar que demana subjuntiu: vinguis.'],
+                 'vengas':  ['C', '«Vengas» és castellà. En català: vinguis.'],
+                 'venguis': ['N', 'La forma és vinguis (amb i).'],
+                 'venhas':  ['P', '«Venhas» és portuguès. En català: vinguis.'] } }
+    ]
+  },
+  {
+    id: 'p5', num: 5, title: 'Lèxic i frases fetes',
+    instr: 'Tria l\'opció que completa correctament cada frase.',
+    kind: 'mc',
+    items: [
+      { n: 1, amb: 'lex', prompt: 'Ahir a la tarda va ploure a ___ i barrals i ens vam mullar de dalt a baix.',
+        why: 'Ploure a bots i barrals: ploure molt fort.',
+        opts: [ { t: 'cànters', tag: 'CP', w: 'Calc de «llover a cántaros / chover a cântaros». En català: a bots i barrals.' },
+                { t: 'galledes', tag: 'N', w: 'L\'expressió és a bots i barrals.' },
+                { t: 'bots', ok: true },
+                { t: 'mars', tag: 'N', w: 'L\'expressió és a bots i barrals.' } ] },
+      { n: 2, amb: 'lex', prompt: 'Els meus cosins viuen a la quinta ___: tardem una hora a arribar-hi.',
+        why: 'Viure a la quinta forca: viure molt lluny.',
+        opts: [ { t: 'forca', ok: true },
+                { t: 'pi', tag: 'C', w: 'Calc de «en el quinto pino». En català: a la quinta forca.' },
+                { t: 'porra', tag: 'N', w: 'L\'expressió és a la quinta forca.' },
+                { t: 'lluna', tag: 'N', w: 'L\'expressió és a la quinta forca.' } ] },
+      { n: 3, amb: 'lex', prompt: 'Quina cosa més ___! La porta s\'ha obert tota sola.',
+        why: 'Estrany vol dir rar, sorprenent.',
+        opts: [ { t: 'exquisida', tag: 'P', w: 'Fals amic: en portuguès «esquisito» és estrany, però en català exquisit vol dir deliciós o refinat.' },
+                { t: 'estranya', ok: true },
+                { t: 'estreta', tag: 'N', w: 'Estret vol dir poc ample.' },
+                { t: 'esquerpa', tag: 'N', w: 'Esquerp vol dir poc sociable.' } ] },
+      { n: 4, amb: 'lex', prompt: 'A la festa major de Flix vam menjar ___ a la gallega.',
+        why: 'L\'animal de vuit tentacles és el pop.',
+        opts: [ { t: 'pulp', tag: 'C', w: 'Calc de «pulpo». En català: pop.' },
+                { t: 'pols', tag: 'P', w: 'Fals amic: en portuguès «polvo» és el pop, però en català la pols és el polsim de terra.' },
+                { t: 'polp', tag: 'N', w: 'No existeix. En català: pop.' },
+                { t: 'pop', ok: true } ] },
+      { n: 5, amb: 'lex', prompt: 'Al formulari has d\'escriure el nom i els dos ___.',
+        why: 'Els cognoms són els noms de família.',
+        opts: [ { t: 'sobrenoms', tag: 'P', w: 'Fals amic: en portuguès «apelido» és el sobrenom. Els noms de família, en català, són els cognoms.' },
+                { t: 'cognoms', ok: true },
+                { t: 'apel·lids', tag: 'C', w: 'Calc de «apellidos». En català: cognoms.' },
+                { t: 'malnoms', tag: 'N', w: 'El malnom és un sobrenom, sovint burleta.' } ] },
+      { n: 6, amb: 'lex', prompt: 'No pateixis per l\'examen: aquest exercici és bufar i fer ___.',
+        why: 'Ser bufar i fer ampolles: ser molt fàcil.',
+        opts: [ { t: 'cantar', tag: 'C', w: 'Calc de «coser y cantar». En català: bufar i fer ampolles.' },
+                { t: 'bombolles', tag: 'N', w: 'L\'expressió és bufar i fer ampolles.' },
+                { t: 'ampolles', ok: true },
+                { t: 'via', tag: 'N', w: 'L\'expressió és bufar i fer ampolles.' } ] },
+      { n: 7, amb: 'lex', prompt: 'Aquest carrer és molt ___: hi caben tres cotxes de costat.',
+        why: 'Ample vol dir que té molta amplada.',
+        opts: [ { t: 'llarg', tag: 'P', w: 'Fals amic: en portuguès «largo» és ample, però en català llarg vol dir de molta longitud.' },
+                { t: 'gros', tag: 'N', w: 'Gros es diu del volum, no de l\'amplada d\'un carrer.' },
+                { t: 'ample', ok: true },
+                { t: 'larg', tag: 'CP', w: 'No existeix en català. Per a l\'amplada: ample.' } ] }
+    ]
+  },
+  {
+    id: 'p6', num: 6, title: 'Derivació',
+    instr: 'Escriu la paraula derivada de la que hi ha entre parèntesis.',
+    kind: 'list',
+    items: [
+      { n: 1, amb: 'der', prompt: 'La {g} (pobre) és un problema greu a moltes ciutats.', ok: ['pobresa'], word: 'pobresa', def: 'N',
+        why: 'Sufix -esa amb s sonora: pobresa (com bellesa, tristesa).',
+        wrong: { 'pobreza':  ['CP', 'Pobreza és castellà i portuguès. En català: pobresa, amb s.'],
+                 'pobressa': ['N', 'El sufix -esa té s sonora: una sola s.'] } },
+      { n: 2, amb: 'der', prompt: 'Durant la seva {g} (jove) va viure a Recife.', ok: ['joventut'], word: 'joventut', def: 'N',
+        why: 'De jove, joventut (amb t final).',
+        wrong: { 'juventud':  ['C', 'Juventud és castellà. En català: joventut.'],
+                 'joventud':  ['C', 'La d final és castellana. En català: joventut.'],
+                 'juventude': ['P', 'Juventude és portuguès. En català: joventut.'],
+                 'juventut':  ['N', 'En català és amb o: joventut.'] } },
+      { n: 3, amb: 'der', prompt: 'Ho has fet molt {g} (ràpid).', ok: ['ràpidament'], word: 'ràpidament', def: 'N',
+        why: 'L\'adverbi en -ment conserva l\'accent de l\'adjectiu: ràpidament.',
+        wrong: { 'rapidament': ['N', 'L\'adverbi conserva l\'accent de ràpid: ràpidament.'],
+                 'rápidament': ['N', 'La a de ràpid és oberta: accent greu.'],
+                 'rapidamente': ['CP', 'Rapidamente és portuguès (i castellà). En català: ràpidament.'] } },
+      { n: 4, amb: 'der', prompt: 'Per aprovar cal tenir un bon {g} (conèixer) de la llengua.', ok: ['coneixement'], word: 'coneixement', def: 'N',
+        why: 'De conèixer, coneixement (sense accent).',
+        wrong: { 'conexement':  ['N', 'S\'escriu amb ix: coneixement.'],
+                 'coneiximent': ['N', 'El sufix és -ement: coneixement.'],
+                 'conèixement': ['N', 'El derivat no porta accent: coneixement.'],
+                 'conhecimento': ['P', 'Conhecimento és portuguès. En català: coneixement.'],
+                 'conocimiento': ['C', 'Conocimiento és castellà. En català: coneixement.'] } },
+      { n: 5, amb: 'der', prompt: 'Tinc molta {g} (confiar) en tu.', ok: ['confiança'], word: 'confiança', def: 'N',
+        why: 'Sufix -ança amb ç: confiança. Aquí el portuguès («confiança») t\'ajuda.',
+        wrong: { 'confianza': ['C', 'Confianza és castellà. En català: confiança, amb ç.'],
+                 'confiansa': ['N', 'S\'escriu amb ç: confiança.'] } }
+    ]
+  }
+];
+
+
+(function(){
+  var KEY = 'b2-diagnostica-v1';
+  var state = { step: 0, ans: {}, done: {} };
+  try { var s = localStorage.getItem(KEY); if (s) state = JSON.parse(s); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+
+  var app = document.getElementById('app');
+  var TOTAL = PARTS.reduce(function(a,p){ return a + p.items.length; }, 0);
+  var LETTERS = ['a','b','c','d'];
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function norm(s){
+    return String(s || '').normalize('NFC').toLowerCase()
+      .replace(/[’‘`´]/g, "'").replace(/[‐‑‒–—]/g, '-')
+      .replace(/ŀl/g, 'l·l').replace(/l[.•∙⋅·]l/g, 'l·l')
+      .replace(/\s*-\s*/g, '-').replace(/\s+/g, ' ').trim()
+      .replace(/^[¡¿]+|[.!?;,:]+$/g, '').trim();
+  }
+  function key(p, it){ return p.id + '.' + it.n; }
+  function tagHtml(t){ return '<span class="tag ' + TAGS[t].cls + '">' + TAGS[t].label + '</span>'; }
+
+  function grade(p, it){
+    var v = state.ans[key(p,it)];
+    if (it.opts){
+      if (v === undefined || v === null || v === '') return { ok:false, tag:'B', given:'', right: rightOpt(it).t };
+      var o = it.opts[+v];
+      if (o.ok) return { ok:true, given:o.t, right:o.t };
+      return { ok:false, tag:o.tag, given:o.t, right:rightOpt(it).t, msg:o.w };
+    }
+    var g = norm(v);
+    if (!g) return { ok:false, tag:'B', given:'', right: it.word || it.ok[0] };
+    var oks = it.ok.map(norm);
+    if (oks.indexOf(g) >= 0) return { ok:true, given:v, right: it.word || it.ok[0] };
+    var w = it.wrong && it.wrong[g];
+    if (w) return { ok:false, tag:w[0], given:v, right: it.word || it.ok[0], msg:w[1] };
+    return { ok:false, tag:it.def || 'N', given:v, right: it.word || it.ok[0] };
+  }
+  function rightOpt(it){ for (var i=0;i<it.opts.length;i++) if (it.opts[i].ok) return it.opts[i]; }
+
+  function setHeader(){
+    var lbl = document.getElementById('stepLabel');
+    var fill = document.getElementById('barFill');
+    if (state.step === 0) lbl.textContent = 'Gramàtica i vocabulari · ' + TOTAL + ' ítems';
+    else if (state.step <= PARTS.length) lbl.textContent = 'Part ' + state.step + ' de ' + PARTS.length + ' · ' + PARTS[state.step-1].title;
+    else lbl.textContent = 'Resultats';
+    var n = Object.keys(state.done).length;
+    fill.style.width = Math.round(100 * n / PARTS.length) + '%';
+  }
+
+  function render(){
+    setHeader();
+    if (state.step === 0) return renderIntro();
+    if (state.step > PARTS.length) return renderResults();
+    renderPart(PARTS[state.step-1]);
+  }
+
+  function renderIntro(){
+    var parts = PARTS.map(function(p){ return '<li>' + p.title + ' <span class="muted">(' + p.items.length + ')</span></li>'; }).join('');
+    app.innerHTML =
+      '<section class="card">' +
+      '<h2>Abans de començar</h2>' +
+      '<p>Aquesta prova serveix per saber des d\'on comences. No és un examen: respon el que sàpigues i deixa en blanc el que no sàpigues, que també és informació útil.</p>' +
+      '<p><span class="pill">' + TOTAL + ' ítems</span> <span class="pill">45 minuts aprox.</span></p>' +
+      '<h3>Parts</h3><ol class="plain">' + parts + '</ol>' +
+      '<h3>Com funciona</h3>' +
+      '<ul class="plain"><li>Respon tota una part i prem <b>Corregeix aquesta part</b>. Veuràs la correcció i ja no podràs canviar les respostes.</li>' +
+      '<li>Cada error porta una etiqueta que indica d\'on ve:</li></ul>' +
+      '<p>' + tagHtml('C') + ' ' + tagHtml('P') + ' ' + tagHtml('CP') + ' ' + tagHtml('N') + '</p>' +
+      '<p class="muted" style="font-size:.88rem">Al final hi ha una pantalla de resultats. Fes-ne una captura i lliura-la a Classroom.</p>' +
+      '<div class="btns"><button class="primary grow" id="go">' + (Object.keys(state.done).length ? 'Continua' : 'Comença') + '</button>' +
+      (Object.keys(state.ans).length ? '<button id="reset">Torna a començar</button>' : '') + '</div>' +
+      '</section>';
+    document.getElementById('go').onclick = function(){
+      var first = 1; for (var i=0;i<PARTS.length;i++){ if (!state.done[PARTS[i].id]) { first = i+1; break; } first = PARTS.length+1; }
+      go(first);
+    };
+    var r = document.getElementById('reset'); if (r) r.onclick = resetAll;
+  }
+
+  function resetAll(){
+    state = { step: 0, ans: {}, done: {} }; save(); render(); window.scrollTo(0,0);
+  }
+
+  function go(step){ state.step = step; save(); render(); window.scrollTo(0,0); }
+
+  function gapInput(p, it, wide){
+    var k = key(p,it), v = state.ans[k] || '', done = state.done[p.id];
+    var cls = 'gap' + (wide ? ' wide' : '');
+    if (done){ var g = grade(p,it); cls += g.ok ? ' ok-f' : (g.tag==='B' ? ' blank-f' : ' ko-f'); }
+    return '<input class="' + cls + '" data-k="' + k + '" value="' + esc(v) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Buit ' + it.n + '"' + (done ? ' disabled' : '') + '>';
+  }
+
+  function selInput(p, it){
+    var k = key(p,it), v = state.ans[k], done = state.done[p.id];
+    var cls = 'sel';
+    if (done){ var g = grade(p,it); cls += g.ok ? ' ok-f' : ' ko-f'; }
+    var h = '<select class="' + cls + '" data-k="' + k + '" aria-label="Buit ' + it.n + '"' + (done ? ' disabled' : '') + '><option value="">(' + it.n + ') …</option>';
+    it.opts.forEach(function(o, i){ h += '<option value="' + i + '"' + (String(v) === String(i) ? ' selected' : '') + '>' + esc(o.t) + '</option>'; });
+    return h + '</select>';
+  }
+
+  function renderPart(p){
+    var body = '';
+    if (p.kind === 'textgap'){
+      body = '<div class="text">' + esc(p.text).replace(/\{(\d+)\}/g, function(m, n){
+        var it = p.items[+n - 1]; return gapInput(p, it) + '<span class="num">' + n + '</span>';
+      }) + '</div>';
+    } else if (p.kind === 'textsel'){
+      body = '<div class="text">' + esc(p.text).replace(/\{(\d+)\}/g, function(m, n){
+        return selInput(p, p.items[+n - 1]);
+      }) + '</div>';
+    } else if (p.kind === 'list'){
+      body = '<ol class="items">' + p.items.map(function(it){
+        var fr = (it.orig ? '<div class="orig">' + esc(it.orig) + '</div><div class="task">' + esc(it.task) + '</div>' : '') +
+          '<div class="frame">' + it.prompt.replace('{g}', gapInput(p, it, true)) + '</div>';
+        return '<li><span class="inum">' + it.n + '.</span>' + fr + '</li>';
+      }).join('') + '</ol>';
+    } else if (p.kind === 'mc'){
+      var done = state.done[p.id];
+      body = '<ol class="items">' + p.items.map(function(it){
+        var k = key(p,it), v = state.ans[k];
+        var opts = it.opts.map(function(o, i){
+          var c = 'opt';
+          if (String(v) === String(i)) c += ' sel-on';
+          if (done){ if (o.ok) c += ' right'; else if (String(v) === String(i)) c += ' wrongpick'; }
+          return '<label class="' + c + '"><input type="radio" name="' + k + '" value="' + i + '"' + (String(v) === String(i) ? ' checked' : '') + (done ? ' disabled' : '') + '><span class="letter">' + LETTERS[i] + ')</span><span>' + esc(o.t) + '</span></label>';
+        }).join('');
+        return '<li><span class="inum">' + it.n + '.</span>' + esc(it.prompt).replace('___', '<b>_____</b>') + '<div class="opts">' + opts + '</div></li>';
+      }).join('') + '</ol>';
+    }
+
+    var done = !!state.done[p.id];
+    var fb = done ? feedback(p) : '';
+    var last = p.num === PARTS.length;
+    app.innerHTML =
+      '<section class="card"><h2>' + p.num + '. ' + esc(p.title) + '</h2><p class="instr">' + esc(p.instr) + '</p>' + body + fb +
+      '<div class="btns">' +
+        '<button id="prev">Enrere</button>' +
+        (done ? '<button class="primary grow" id="next">' + (last ? 'Mostra els resultats' : 'Part següent') + '</button>'
+              : '<button class="primary grow" id="check">Corregeix aquesta part</button>') +
+      '</div></section>';
+
+    app.querySelectorAll('input.gap').forEach(function(el){
+      el.addEventListener('input', function(){ state.ans[el.dataset.k] = el.value; save(); });
+    });
+    app.querySelectorAll('select.sel').forEach(function(el){
+      el.addEventListener('change', function(){ state.ans[el.dataset.k] = el.value; save(); });
+    });
+    app.querySelectorAll('input[type=radio]').forEach(function(el){
+      el.addEventListener('change', function(){
+        state.ans[el.name] = el.value; save();
+        app.querySelectorAll('input[name="' + el.name + '"]').forEach(function(r){ r.parentNode.classList.toggle('sel-on', r.checked); });
+      });
+    });
+    document.getElementById('prev').onclick = function(){ go(state.step - 1); };
+    var ch = document.getElementById('check');
+    if (ch) ch.onclick = function(){
+      var blanks = p.items.filter(function(it){ var v = state.ans[key(p,it)]; return v === undefined || v === null || String(v).trim() === ''; }).length;
+      if (blanks && !window.__confirmBlank){
+        ch.textContent = 'Hi ha ' + blanks + ' buits sense resposta. Corregeix igualment';
+        window.__confirmBlank = true; return;
+      }
+      window.__confirmBlank = false;
+      state.done[p.id] = true; save(); render();
+      var f = document.getElementById('fb'); if (f) f.scrollIntoView({ behavior:'smooth', block:'start' });
+    };
+    var nx = document.getElementById('next');
+    if (nx) nx.onclick = function(){ go(state.step + 1); };
+  }
+
+  function feedback(p){
+    var okN = 0;
+    var rows = p.items.map(function(it){
+      var g = grade(p, it); if (g.ok) okN++;
+      var h = '<div class="fbi"><span class="inum">' + it.n + '.</span>';
+      if (g.ok) h += '<span class="mark y">✓</span><b>' + esc(g.right) + '</b>. <span class="why">' + esc(it.why) + '</span>';
+      else {
+        h += '<span class="mark n">✗</span>' + (g.given ? 'Has respost «' + esc(g.given) + '». ' : 'Sense resposta. ') +
+             'Correcte: <b>' + esc(g.right) + '</b>' + tagHtml(g.tag) + '<br><span class="why">' + esc(g.msg || it.why) + '</span>';
+      }
+      return h + '</div>';
+    }).join('');
+    return '<div class="fb" id="fb"><h3>Correcció: ' + okN + ' de ' + p.items.length + '</h3>' + rows + '</div>';
+  }
+
+  function renderResults(){
+    PARTS.forEach(function(p){ state.done[p.id] = true; }); save(); setHeader();
+    var tot = 0, tags = { C:0, P:0, CP:0, N:0, B:0 }, amb = {}, errs = [];
+    Object.keys(AMB).forEach(function(a){ amb[a] = { ok:0, n:0 }; });
+    var partRows = PARTS.map(function(p){
+      var ok = 0;
+      p.items.forEach(function(it){
+        var g = grade(p, it); amb[it.amb].n++;
+        if (g.ok){ ok++; amb[it.amb].ok++; } else { tags[g.tag]++; errs.push({ p:p, it:it, g:g }); }
+      });
+      tot += ok;
+      return row(p.num + '. ' + p.title, ok, p.items.length);
+    }).join('');
+    var pct = Math.round(100 * tot / TOTAL);
+    var nErr = TOTAL - tot;
+    var tagRows = ['C','P','CP','N','B'].map(function(t){
+      var w = nErr ? Math.round(100 * tags[t] / nErr) : 0;
+      return '<tr><td>' + tagHtml(t) + '</td><td class="barcell"><div class="mini"><i style="width:' + w + '%;background:var(--' + t.toLowerCase() + ')"></i></div></td><td class="r">' + tags[t] + '</td></tr>';
+    }).join('');
+    var ambRows = Object.keys(AMB).map(function(a){ return row(AMB[a], amb[a].ok, amb[a].n, true); }).join('');
+    var d = new Date();
+    var date = d.toLocaleDateString('ca-ES', { day:'numeric', month:'long', year:'numeric' });
+
+    var errList = errs.map(function(e){
+      return '<div class="fbi"><b>' + e.p.num + '.' + e.it.n + '</b> ' + (e.g.given ? '«' + esc(e.g.given) + '» → ' : '(en blanc) → ') + '<b>' + esc(e.g.right) + '</b>' + tagHtml(e.g.tag) + '</div>';
+    }).join('');
+
+    app.innerHTML =
+      '<section class="card" id="capture">' +
+        '<h2>Resultats · Prova diagnòstica B2</h2>' +
+        '<div class="muted" style="font-size:.85rem">Gramàtica i vocabulari · ' + date + '</div>' +
+        '<div class="score-big">' + tot + '<small> / ' + TOTAL + ' · ' + pct + '%</small></div>' +
+        '<h3>Per parts</h3><table class="res">' + partRows + '</table>' +
+        '<h3>Origen dels errors (' + nErr + ')</h3><table class="res">' + tagRows + '</table>' +
+        '<h3>Per àmbits</h3><table class="res">' + ambRows + '</table>' +
+        '<p class="legend">Castellà: interferència del castellà · Portuguès: interferència del portuguès · Castellà i portuguès: les dues llengües empenyen cap al mateix error · Norma: error de la normativa catalana sense interferència clara.</p>' +
+      '</section>' +
+      '<section class="card"><p style="margin-top:0"><b>Fes una captura de la targeta de dalt</b> i lliura-la a Classroom.</p>' +
+        (errs.length ? '<details><summary>Revisa els errors (' + errs.length + ')</summary>' + errList + '</details>' : '<p>Cap error. Molt bé!</p>') +
+        '<div class="btns"><button id="back">Revisa les parts</button><button id="reset">Torna a començar</button></div>' +
+      '</section>';
+    document.getElementById('back').onclick = function(){ go(1); };
+    document.getElementById('reset').onclick = resetAll;
+  }
+
+  function row(label, ok, n, green){
+    var w = n ? Math.round(100 * ok / n) : 0;
+    return '<tr><td>' + esc(label) + '</td><td class="barcell"><div class="mini' + (green ? ' g' : '') + '"><i style="width:' + w + '%"></i></div></td><td class="r">' + ok + ' / ' + n + '</td></tr>';
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
