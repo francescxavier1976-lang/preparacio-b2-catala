@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-
 .q{text-align:center}.q .pic{max-width:170px;margin:0 auto}
 .q:has(~.slots) .pic,.q:has(~.op) .pic{max-width:150px}
 .q .pt{font:italic 700 1.75rem Georgia,serif;margin:10px 0 2px}
-.abs{padding:0}.junt{white-space:nowrap}.voc{border:2px solid var(--ochre);margin-top:18px}
+.abs{padding:0}.junt{white-space:nowrap}.go .pt{display:block;font-size:.92rem}.voc{border:2px solid var(--ochre);margin-top:18px}
 .eines{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);padding:6px 0 8px}.eines .btn{margin:0;padding:10px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
 .fitxes{list-style:none;margin:0;padding:0}.fitxes li{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.fitxes li.parella{border-top:1px dashed var(--line)}
 .fitxes .junt{white-space:normal}.fitxes p{margin:4px 0 0}.fca b{font:700 1.35rem/1.2 Georgia,serif;color:var(--brown)}.fca small,.fvol{color:var(--muted);font-size:.9rem}.fitxes u{text-decoration-color:var(--ok);text-underline-offset:3px}.fitxes i{display:inline-block;width:3em;border-bottom:2px solid var(--ochre)}
@@ -473,6 +473,15 @@ const tag = t => `<span class="tag ${t}">${TAG[t]}</span>`;
 const pla = s => s.normalize("NFD").replace(/[\u0300\u0301\u0302\u0308]/g,"").normalize("NFC");
 let fets = {}; try { fets = JSON.parse(localStorage.getItem("ponts1") || "{}") } catch (e) {}
 const desa = (k, v) => { fets[k] = v; try { localStorage.setItem("ponts1", JSON.stringify(fets)) } catch (e) {} };
+/* Partida barrejada: n elements a l'atzar. Els que s'han fallat pesen més; els de l'última partida, menys, perquè cada una sigui diferent.
+   Tot es recorda només en aquest aparell. id: funció que dona el nom de cada element; clau: una per partida */
+const falles = fets.falles || {};
+const falla = id => { falles[id] = Math.min((falles[id] || 0) + 1, 3); desa("falles", falles) };
+const encerta = id => { if (falles[id]) { falles[id]--; desa("falles", falles) } };
+const barreja = (L, id, n, clau) => {
+  const abans = fets["ultima" + clau] || [], pes = x => falles[id(x)] ? 1 + 3 * falles[id(x)] : abans.includes(id(x)) ? .1 : 1, P = L.slice(), S = [];
+  while (S.length < n && P.length) { let k = 0, z = Math.random() * P.reduce((t,x) => t + pes(x), 0); while (k < P.length-1 && (z -= pes(P[k])) > 0) k++; S.push(P.splice(k, 1)[0]) }
+  desa("ultima" + clau, S.map(id)); return S };
 const nouErr = () => ({P:0,N:0});
 const pinta = h => { app.innerHTML = h; scrollTo(0,0) };
 const barra = (t, i, n) => `<div class="nav"><button class="back">‹ Enrere</button><button class="so"></button><button class="teo" hidden>Teoria</button><button class="menu">☰ Menú</button></div><div class="bar"><h2>${t}</h2>${n ? `<span class="cnt">${i+1} de ${n}</span>` : ""}</div>${n ? `<div class="prog"><i style="width:${i/n*100}%"></i></div>` : ""}`;
@@ -555,11 +564,13 @@ function triaNivell() {
 }
 function triaTram(ni) {
   const N = NIVELLS[ni], c = i => fets[ni + "-" + i] ? `<span class="fet">✓ ${fets[ni + "-" + i]}</span>` : "";
-  pinta(barra(N.nom) + (N.sense ? `<p>Aquestes paraules s'assemblen poc, o gens, a les portugueses. Llegeix la frase i la definició, i escriu la paraula. Si et cal, demana una lletra.</p><p class="pt">Estas palavras se parecem pouco, ou nada, com as portuguesas. Leia a frase e a definição e escreva a palavra. Se precisar, peça uma letra.</p>` : "") + `<p>Tria un tram.</p>` + N.t.map((t,i) => `<button class="go">${c(i)}<b>${t.nom}</b>${t.sub ? t.sub + " · " : ""}${t.w.length} paraules</button>`).join(""));
-  enrere(triaNivell); $$(".go").forEach((b,i) => b.onclick = () => (N.sense ? sensePont : pont)(ni, i));
+  pinta(barra(N.nom) + (N.sense ? `<p>Aquestes paraules s'assemblen poc, o gens, a les portugueses. Llegeix la frase i la definició, i escriu la paraula. Si et cal, demana una lletra.</p><p class="pt">Estas palavras se parecem pouco, ou nada, com as portuguesas. Leia a frase e a definição e escreva a palavra. Se precisar, peça uma letra.</p>` : "") + `<p>Tria un tram.</p>` + N.t.map((t,i) => `<button class="go">${c(i)}<b>${t.nom}</b>${t.sub ? t.sub + " · " : ""}${t.w.length} paraules</button>`).join("") +
+    `<button class="go voc">${c("m")}<b>Partida barrejada</b>10 paraules a l'atzar de tots els trams. Les que has fallat surten més sovint.<span class="pt" lang="pt-BR">10 palavras ao acaso de todos os trechos. As que você errou aparecem mais.</span></button>`);
+  enrere(triaNivell); $$(".go").forEach((b,i) => b.onclick = () => (N.sense ? sensePont : pont)(ni, i < N.t.length ? i : "m"));
 }
+const tram = (ni, ti) => ti === "m" ? {nom:"Barrejada", sub:"Barrejada", w:barreja(NIVELLS[ni].t.flatMap(t => t.w), w => w.ca, 10, ni)} : NIVELLS[ni].t[ti];
 function pont(ni, ti) {
-  const t = NIVELLS[ni].t[ti], torna = () => triaTram(ni), titol = NIVELLS[ni].nom + " · " + t.nom, cua = mix(t.w), total = cua.length;
+  const t = tram(ni, ti), torna = () => triaTram(ni), titol = NIVELLS[ni].nom + " · " + t.nom, cua = mix(t.w), total = cua.length;
   const R = {teoria:0, vista:new Set(), primera:0, ajuda:0, repas:[], accents:0, err:nouErr(), recup:0};
   let i = 0, segona = false;
   const seg = () => { i++;
@@ -586,9 +597,9 @@ function pont(ni, ti) {
     $("form").onsubmit = e => { e.preventDefault();
       const v = inp.value.trim().toLowerCase().normalize("NFC").replace(/ŀl|l[.•∙‧-]l/g, "l·l").replace(/^(el |la |un |una |l['’])/, "");
       if (!v) return inp.focus();
-      if (v === w.ca) { if (!segona) { R.primera++; if (accent) R.accents++ } else R.recup++; return so("ok"), solucio(w, accent ? "Ara sí!" : "Molt bé!") }
+      if (v === w.ca) { if (!segona) { R.primera++; encerta(w.ca); if (accent) R.accents++ } else R.recup++; return so("ok"), solucio(w, accent ? "Ara sí!" : "Molt bé!") }
       if (pla(v) === pla(w.ca) && v !== w.pt) {
-        if (accent) { if (!segona) { R.primera++; R.accents++ } else R.recup++; return solucio(w, "La sabies, només ballava l'accent.") }
+        if (accent) { if (!segona) { R.primera++; encerta(w.ca); R.accents++ } else R.recup++; return solucio(w, "La sabies, només ballava l'accent.") }
         accent = true; E("N"); so("mig");
         $("#av").innerHTML = `<div class="box"><p><b>Gairebé!</b> Les lletres hi són totes. Mira l'accent${w.ca.includes("ï") ? " (o la dièresi)" : ""}.</p><p class="pt">Quase! Confira o acento.</p></div>`; mostra($("#av")); return inp.focus() }
       let m, tg; const gem = x => pla(x).replace(/l·l|ll/, "l");
@@ -610,7 +621,7 @@ function pont(ni, ti) {
     const posa = b => { S[pos].textContent = bones[pos]; S[pos].className = ""; b.className = "used"; b.disabled = true; pos++;
       if (pos < bones.length) { S[pos].className = "nx"; return so("tic") }
       const be = errors <= 2 && pistes <= 1;
-      if (!segona) { if (be) R.ajuda++; else R.repas.push(w) } else if (be) R.recup++;
+      if (!segona) { falla(w.ca); if (be) R.ajuda++; else R.repas.push(w) } else if (be) R.recup++;
       so(be ? "ok" : "mig");
       setTimeout(() => { if (S[0].isConnected) solucio(w, be || segona ? "Ja la tens!" : "Aquesta la tornarem a veure.") }, 350) };
     B.forEach(b => b.onclick = () => { const c = b.textContent;
@@ -642,7 +653,7 @@ function pont(ni, ti) {
 
 /* ---------- Nivell 4: sense pont ---------- */
 function sensePont(ni, ti) {
-  const t = NIVELLS[ni].t[ti], torna = () => triaTram(ni), titol = "Nivell 4 · " + t.sub, cua = mix(t.w), total = cua.length;
+  const t = tram(ni, ti), torna = () => triaTram(ni), titol = "Nivell 4 · " + t.sub, cua = mix(t.w), total = cua.length;
   const R = {primera:0, pista:0, repas:[], recup:0, accents:0, err:nouErr()}; let i = 0, segona = false;
   const mida = w => { const p = w.ca.split(" ").map(x => x.length); return p.length > 1 ? `${p.length} paraules: ${p.slice(0,-1).join(", ")} i ${p.at(-1)} lletres` : `${p[0]} lletres` };
   const cap = (w, ple) => (segona ? barra("Repàs", i-total, cua.length-total) : barra(titol, i, total)) +
@@ -661,14 +672,14 @@ function sensePont(ni, ti) {
     enrere(torna); const inp = $(".inp"); tecles(inp);
     const pinta4 = () => { let k = 0; $(".mida").innerHTML = `<b>${[...w.ca].map(c => c === " " ? "&nbsp;&nbsp;" : k++ < vistes ? c : "_").join(" ")}</b><br>${mida(w)}` };
     pinta4();
-    const surt = () => { if (!segona) R.repas.push(w); so("mig"); fi(w, segona ? "Aquesta, apunta-te-la." : "Aquesta la tornarem a veure.") };
+    const surt = () => { if (!segona) { R.repas.push(w); falla(w.ca) } so("mig"); fi(w, segona ? "Aquesta, apunta-te-la." : "Aquesta la tornarem a veure.") };
     $("#ns").onclick = () => { if (vistes >= max) return surt(); vistes++; so("tic"); pinta4(); if (vistes >= max) $("#ns").textContent = "Ensenya-me-la"; inp.focus() };
     const diu = (cls, m) => { $("#av").innerHTML = `<div class="box ${cls}"><p>${m}</p></div>`; mostra($("#av")); inp.focus() };
     $("form").onsubmit = e => { e.preventDefault();
       const net = x => x.trim().toLowerCase().normalize("NFC").replace(/’/g, "'").replace(/\s+/g, " "), v = net(inp.value).replace(/^(el |la |un |una |l')(?=.)/, "");
       if (!v) return inp.focus();
       const E = tg => { if (!segona) R.err[tg]++ }, hi = L => L.find(x => pla(x) === pla(v));
-      if (v === w.ca) { if (segona) R.recup++; else { vistes || errors ? R.pista++ : R.primera++; if (accent) R.accents++ } so("ok"); return fi(w, vistes || errors ? "Ja la tens!" : "Molt bé!") }
+      if (v === w.ca) { if (segona) R.recup++; else { if (vistes || errors) { R.pista++; falla(w.ca) } else { R.primera++; encerta(w.ca) } if (accent) R.accents++ } so("ok"); return fi(w, vistes || errors ? "Ja la tens!" : "Molt bé!") }
       if (pla(v) === pla(w.ca)) { if (!accent) E("N"); accent = true; so("mig"); return diu("", "<b>Gairebé!</b> Les lletres hi són totes. Mira l'accent.") }
       if (hi(w.sin)) { so("mig"); return diu("ok", `<b>«${hi(w.sin)}» també és correcte!</b> Però aquí en busquem una altra: ${mida(w)}.`) }
       errors++; so("ko"); const p = hi(w.pt), tg = p ? "P" : "N"; E(tg);
