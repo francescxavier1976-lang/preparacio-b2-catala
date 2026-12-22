@@ -69,10 +69,23 @@ textarea.inp{display:block;width:100%;font:inherit;font-size:1.15rem;color:inher
 .model{font:700 1.35rem/1.35 Georgia,serif;color:var(--ok);text-align:center;margin:12px 0;text-wrap:balance}
 .carta{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.carta p{margin:8px 0;scroll-margin-top:12px}.carta .nou{border-left:4px solid var(--ok);padding-left:10px;margin-left:-14px}.carta small{display:block;color:var(--muted)}
 .par{display:block;width:100%;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;margin-top:8px}.par.ko{border-color:var(--bad);background:var(--bads)}
+/* Teoria: columna al costat a l'ordinador, panell a baix al mòbil */
+#teoria{position:fixed;z-index:5;background:var(--bg);overflow:auto;overscroll-behavior:contain;left:0;right:0;bottom:0;height:44vh;height:44dvh;border-top:3px solid var(--ochre);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px #0003;padding:0 16px 16px}
+.cap{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:8px 0}.cap button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 14px;font-weight:700;color:var(--brown)}
+.teo[aria-expanded=true]{background:var(--soft);border-color:var(--ochre)}
+.amb{scroll-padding-bottom:46vh}.amb #app{padding-bottom:50vh}
+@media (min-width:900px){#teoria{left:auto;top:0;height:auto;width:400px;border:0;border-left:3px solid var(--ochre);border-radius:0;box-shadow:none}.amb{scroll-padding-bottom:0}.amb body{padding-right:400px}.amb #app{padding-bottom:32px}}
+details{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:0 16px;margin:10px 0}summary{padding:14px 0;font:700 1.15rem Georgia,serif;color:var(--brown);cursor:pointer}details[open]{padding-bottom:12px}
+summary small{display:block;font:400 .92rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+.tf{margin:0;padding:8px 0;border-top:1px solid var(--line)}.tf u{text-decoration-color:var(--ok);text-decoration-thickness:2px;text-underline-offset:3px}
+.nav button{white-space:nowrap}@media (max-width:374px){.nav{gap:5px}.nav button{padding:0 8px;font-size:.88rem}}
+/* Al mòbil, amb el panell obert, la pregunta ha de cabre a la meitat de dalt */
+@media (max-width:899px){.amb .joc{max-height:24vh;overflow:auto;position:relative}.amb .ill.pet{display:none}}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<aside id="teoria" aria-label="Teoria" hidden></aside>
 <script>
 /* Llista i textos aprovats el 2026-12-22. Etiquetes: P portuguès, C castellà, CP tots dos, N norma, S sentit */
 const CALAIXOS = {causa:["Causa","Per què passa?"], cons:["Conseqüència","I què en resulta?"], cont:["Contrast","Dues idees que xoquen"], afeg:["Afegir","I encara més"], ordre:["Ordenar","Organitza el text"]};
@@ -219,14 +232,35 @@ const TAG = {P:"Ve del portuguès",C:"Ve del castellà",CP:"Castellà i portugu�
 const tag = t => `<span class="tag ${t}">${TAG[t]}</span>`;
 const pic = k => `<span class="pic"><img src="${IMG[k]}" alt=""></span>`;
 const majus = s => s[0].toUpperCase() + s.slice(1);
+/* La frase d'exemple d'un connector, amb el connector subratllat */
+const exemple = ([ca, , , ex]) => { const p = ca.split("… "); let q = 0; return ex.replace(/_/g, (_, o) => `<u>${o === 0 || ex[o-2] === "?" ? majus(p[q++]) : p[q++]}</u>`) };
 const nouErr = () => ({P:0,C:0,CP:0,N:0,S:0});
 const pinta = h => { app.innerHTML = h; scrollTo(0,0) };
-const barra = (t, i, n) => `<div class="nav"><button class="back">‹ Enrere</button><button class="so"></button><button class="menu">☰ Menú</button></div><div class="bar"><h2>${t}</h2>${n ? `<span class="cnt">${i+1} de ${n}</span>` : ""}</div>${n ? `<div class="prog"><i style="width:${i/n*100}%"></i></div>` : ""}`;
+const barra = (t, i, n) => `<div class="nav"><button class="back">‹ Enrere</button><button class="so"></button><button class="teo" hidden>Teoria</button><button class="menu">☰ Menú</button></div><div class="bar"><h2>${t}</h2>${n ? `<span class="cnt">${i+1} de ${n}</span>` : ""}</div>${n ? `<div class="prog"><i style="width:${i/n*100}%"></i></div>` : ""}`;
 /* Tornar enrere: botó de la pantalla i també el del mòbil o el navegador */
 let tornar = null, guarda = false;
-const enrere = f => { tornar = f || inici; $(".back").onclick = tornar; $(".menu").onclick = inici; botoSo();
+const enrere = (f, teo) => { panell(!teo); tornar = f || inici; $(".back").onclick = tornar; $(".menu").onclick = inici; botoSo();
   if (!guarda) { guarda = true; try { history.pushState({p:1}, "") } catch (e) {} } };
 addEventListener("popstate", () => { guarda = false; tornar ? tornar() : history.back() });
+/* Teoria: el mateix panell que el joc dels accents. Es queda obert mentre es juga, fins que s'amaga; cap = pantalla sense panell.
+   No surt a «Famílies», perquè la taula n'és la solució. «consultes»: cops que s'ha obert en aquesta partida; «vista»: respostes fetes amb el panell obert */
+const teoria = document.getElementById("teoria");
+let oberta = false, pintada = false, consultes = 0, vista = 0;
+const novaPartida = () => { consultes = oberta ? 1 : 0; vista = 0 };
+const filaTeoria = () => ["Teoria consultada", consultes === 0 ? "cap cop" : consultes === 1 ? "1 cop" : consultes + " cops"];
+const filaVista = n => ["Respostes amb la teoria a la vista", `${vista} de ${n}`];
+/* Porta el buit que toca al mig del text, quan el text es veu retallat */
+const centra = () => { const a = $(".joc .ara"); if (a) a.closest(".joc").scrollTop = a.offsetTop - 50 };
+function panell(cap) {
+  const si = oberta && !cap, b = $(".teo"); teoria.hidden = !si; document.documentElement.classList.toggle("amb", si);
+  if (b) { b.hidden = !!cap; b.setAttribute("aria-expanded", si); b.onclick = () => { oberta = !oberta; if (oberta) consultes++; panell(); centra() } }
+  if (!si || pintada) return; pintada = true;
+  const W = FAMILIES.flatMap(t => t.w), ample = matchMedia("(min-width:900px)").matches;
+  teoria.innerHTML = `<div class="cap"><h2>Teoria</h2><button>✕ Amaga</button></div>` + Object.entries(CALAIXOS).map(([k, c]) => { const w = W.filter(x => x[2] === k);
+    return `<details${ample ? " open" : ""}><summary>${c[0]}<small>${w.map(x => x[0]).join(" · ")}</small></summary>${w.map(x => `<p class="tf"><b>${x[0]}</b> · <span class="pt" lang="pt-BR">${x[1]}</span><br>${exemple(x)}</p>`).join("")}</details>` }).join("");
+  teoria.querySelector("button").onclick = () => { oberta = false; panell() };
+}
+
 /* Sons: fets amb el mateix navegador, sense cap fitxer */
 let mut = !!fets.mut, ac = null;
 const so = k => { if (mut) return;
@@ -287,14 +321,17 @@ const intro1 = () => intro("Famílies", [
 const intro2 = () => intro("Tria'n un", [
   ["Primer llegeix el text sencer, encara que hi hagi buits.", "Primeiro leia o texto inteiro, mesmo com as lacunas."],
   ["Després, tria un connector per a cada buit. Només n'hi ha un de bo.", "Depois, escolha um conector para cada lacuna. Só um está certo."],
-  ["Si falles, et direm per què i d'on ve l'error.", "Se errar, vamos explicar por quê e de onde vem o erro."]], () => triaText());
+  ["Si falles, et direm per què i d'on ve l'error.", "Se errar, vamos explicar por quê e de onde vem o erro."],
+  ["Si dubtes, toca «Teoria»: la taula dels connectors surt al costat o a sota de l'exercici, i la pots amagar quan vulguis.", "Na dúvida, toque em «Teoria»: a tabela dos conectores aparece ao lado ou embaixo do exercício, e você pode escondê-la quando quiser."]], () => triaText());
 const intro3 = () => intro("Una sola frase", [
   ["Tens dues frases i un connector. Escriu-les en una sola frase.", "Você tem duas frases e um conector. Escreva tudo em uma frase só."],
   ["De vegades has de canviar l'ordre o treure alguna paraula.", "Às vezes é preciso mudar a ordem ou tirar alguma palavra."],
-  ["Si no et surt, demana la frase a trossos i posa'ls en ordre.", "Se não sair, peça a frase em pedaços e coloque-os em ordem."]], unaFrase);
+  ["Si no et surt, demana la frase a trossos i posa'ls en ordre.", "Se não sair, peça a frase em pedaços e coloque-os em ordem."],
+  ["Si dubtes, toca «Teoria»: la taula dels connectors surt al costat o a sota de l'exercici, i la pots amagar quan vulguis.", "Na dúvida, toque em «Teoria»: a tabela dos conectores aparece ao lado ou embaixo do exercício, e você pode escondê-la quando quiser."]], unaFrase);
 const intro4 = () => intro("Endreça la carta", [
   ["Aquesta carta té els paràgrafs desordenats. Toca el que va primer, després el segon, i així fins al final.", "Esta carta está com os parágrafos fora de ordem. Toque no que vem primeiro, depois no segundo, e assim até o fim."],
-  ["Fixa't en els connectors: et diuen què hi havia abans.", "Preste atenção nos conectores: eles mostram o que vinha antes."]], carta);
+  ["Fixa't en els connectors: et diuen què hi havia abans.", "Preste atenção nos conectores: eles mostram o que vinha antes."],
+  ["Si dubtes, toca «Teoria»: la taula dels connectors surt al costat o a sota de l'exercici, i la pots amagar quan vulguis.", "Na dúvida, toque em «Teoria»: a tabela dos conectores aparece ao lado ou embaixo do exercício, e você pode escondê-la quando quiser."]], carta);
 function tria(t, L, k, fn, torna) {
   pinta(barra(t) + L.map((x,i) => `<button class="go">${fets[k+i] ? `<span class="fet">✓ ${fets[k+i]}</span>` : ""}<b>${x.nom}</b>${x.sub} · ${x.w ? x.w.length + " connectors" : x.b.length + " buits"}</button>`).join(""));
   enrere(torna); $$(".go").forEach((b,i) => b.onclick = () => fn(i));
@@ -308,15 +345,13 @@ function triaText() {
 /* ---------- 1. Famílies ---------- */
 function families(ti) {
   const T = FAMILIES[ti], cua = mix(T.w), n = cua.length, err = nouErr(), rep = [], dins = {}; let i = 0, be1 = 0, recup = 0, segona = false;
-  const pas = () => { const [ca, pt, fam, ex] = cua[i], K = Object.keys(CALAIXOS);
+  const pas = () => { const [ca, pt, fam] = cua[i], K = Object.keys(CALAIXOS);
     pinta((segona ? barra("Repàs", i-n, cua.length-n) : barra(T.nom, i, n)) + `<p class="con">${ca}</p><div class="cal">${K.map(k => `<button><b>${CALAIXOS[k][0]}</b><small>${CALAIXOS[k][1]}</small>${dins[k] ? `<span class="dins">${dins[k].join(" · ")}</span>` : ""}</button>`).join("")}</div><div id="av" aria-live="polite"></div>`);
     enrere(triaFam); const B = $$(".cal button");
     B.forEach((b,j) => b.onclick = () => { B.forEach(x => x.disabled = true); const ok = K[j] === fam; so(ok ? "ok" : "ko"); B[K.indexOf(fam)].classList.add("ok");
       const tg = ca === "doncs" && K[j] === "causa" ? "CP" : "S";
       if (ok) { segona ? recup++ : be1++; (dins[fam] = dins[fam] || []).push(ca) } else { b.classList.add("ko"); if (!segona) { rep.push(cua[i]); err[tg]++ } }
-      const p = ca.split("… "); let q = 0;
-      const frase = ex.replace(/_/g, (_, o) => `<u>${o === 0 || ex[o-2] === "?" ? majus(p[q++]) : p[q++]}</u>`);
-      $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}"><p><b>${ok ? "Molt bé!" : `És de la família «${CALAIXOS[fam][0]}».`}</b>${ok ? "" : ` ${tg === "CP" ? "«Pois» i «pues» poden indicar causa; «doncs», no." : ""} ${tag(tg)}`}</p><p>${frase}</p><p class="pt" lang="pt-BR">${pt}</p></div><button class="btn">Següent</button>`;
+      $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}"><p><b>${ok ? "Molt bé!" : `És de la família «${CALAIXOS[fam][0]}».`}</b>${ok ? "" : ` ${tg === "CP" ? "«Pois» i «pues» poden indicar causa; «doncs», no." : ""} ${tag(tg)}`}</p><p>${exemple(cua[i])}</p><p class="pt" lang="pt-BR">${pt}</p></div><button class="btn">Següent</button>`;
       $("#av .btn").onclick = seg; mostra($("#av .btn")) }) };
   const seg = () => { i++; if (i < cua.length) return pas();
     if (!segona && rep.length) { segona = true; cua.push(...mix(rep)); return pas() }
@@ -328,21 +363,21 @@ function families(ti) {
 /* ---------- 2. Tria'n un ---------- */
 const omple = (T, r, ara) => { let k = 0; return T.t.replace(/_/g, () => { const j = k++; return j < r.length ? `<u${r[j] ? "" : ' class="ko"'}>${T.b[j].o[0][0]}</u>` : `<i${j === ara ? ' class="ara"' : ""}>${j+1}</i>` }) };
 function obreText(ti) {
-  const T = TEXTOS[ti], n = T.b.length;
+  const T = TEXTOS[ti], n = T.b.length; novaPartida();
   pinta(barra(T.nom) + `<div class="ill">${pic(T.img)}</div><p class="txt">${omple(T, [])}</p><button class="btn">Ja l'he llegit</button>`);
-  enrere(triaText);
+  enrere(triaText, true);
   $(".btn").onclick = () => { const err = nouErr(), r = [], rep = []; let i = 0;
     const pas = () => { const g = T.b[i], O = mix(g.o);
-      pinta(barra(T.nom, i, n) + `<p class="txt">${omple(T, r, i)}</p><div class="tres">${O.map(o => `<button class="op">${o[0]}</button>`).join("")}</div><div id="av" aria-live="polite"></div>`);
-      enrere(triaText); const B = $$(".op");
-      B.forEach((b,j) => b.onclick = () => { B.forEach(x => x.disabled = true); const o = O[j], ok = !o[1]; so(ok ? "ok" : "ko"); B[O.findIndex(x => !x[1])].classList.add("ok");
+      pinta(barra(T.nom, i, n) + `<p class="txt joc">${omple(T, r, i)}</p><div class="tres">${O.map(o => `<button class="op">${o[0]}</button>`).join("")}</div><div id="av" aria-live="polite"></div>`);
+      enrere(triaText, true); centra(); const B = $$(".op");
+      B.forEach((b,j) => b.onclick = () => { B.forEach(x => x.disabled = true); const o = O[j], ok = !o[1]; if (oberta) vista++; so(ok ? "ok" : "ko"); B[O.findIndex(x => !x[1])].classList.add("ok");
         r.push(ok); if (!ok) { b.classList.add("ko"); err[o[1]]++; rep.push(g.o[0][0].toLowerCase()) }
-        $(".txt").innerHTML = omple(T, r);
+        { const t = $(".txt"), y = t.scrollTop; t.innerHTML = omple(T, r); t.scrollTop = y }
         $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}">${ok ? "<p><b>Molt bé!</b> " + g.ex + "</p>" : `<p>${o[2]} ${tag(o[1])}</p><p><b>${majus(g.o[0][0])}:</b> ${g.ex[0].toLowerCase() + g.ex.slice(1)}</p>`}</div><button class="btn">${i+1 < n ? "Següent" : "El text sencer"}</button>`;
         $("#av .btn").onclick = () => { ++i < n ? pas() : sencer() }; mostra($("#av .btn")) }) };
-    const sencer = () => { pinta(barra(T.nom) + `<div class="ill">${pic(T.img)}</div><p class="txt">${omple(T, r)}</p><p class="mut">En vermell, els que has fallat. Llegeix-lo en veu alta: també et servirà per a l'oral.</p><button class="btn">Resultats</button>`); enrere(triaText); $(".btn").onclick = fi };
+    const sencer = () => { pinta(barra(T.nom) + `<div class="ill">${pic(T.img)}</div><p class="txt">${omple(T, r)}</p><p class="mut">En vermell, els que has fallat. Llegeix-lo en veu alta: també et servirà per a l'oral.</p><button class="btn">Resultats</button>`); enrere(triaText, true); $(".btn").onclick = fi };
     const fi = () => { const b = r.filter(x => x).length; desa("t-" + T.id, `${b} de ${n}`);
-      resultats(`Tria'n un · Nivell ${T.niv} · ${T.nom}`, `${b} de ${n}`, "encerts", [], err, rep.length ? `Repassa: <b>${[...new Set(rep)].join(", ")}</b>` : "Cap connector per repassar.", () => obreText(ti), triaText) };
+      resultats(`Tria'n un · Nivell ${T.niv} · ${T.nom}`, `${b} de ${n}`, "encerts", [filaTeoria(), filaVista(n)], err, rep.length ? `Repassa: <b>${[...new Set(rep)].join(", ")}</b>` : "Cap connector per repassar.", () => obreText(ti), triaText) };
     pas() };
 }
 
@@ -350,11 +385,11 @@ function obreText(ti) {
 /* La puntuació i les majúscules no compten; «vàrem» i «haig de» valen igual que «vam» i «he de» */
 const net = s => s.toLowerCase().normalize("NFC").replace(/[’‘´`]/g, "'").replace(/[.,;:!?…"«»]/g, " ").replace(/\s*'\s*/g, "'").replace(/\s+/g, " ").trim().replace(/\bvàrem\b/g, "vam").replace(/\bhaig de\b/g, "he de");
 function unaFrase() {
-  const n = FRASES.length, err = nouErr(), rep = []; let i = 0, prim = 0, segon = 0, troc = 0, acc = 0;
+  novaPartida(); const n = FRASES.length, err = nouErr(), rep = []; let i = 0, prim = 0, segon = 0, troc = 0, acc = 0;
   const cap = q => barra("Una sola frase", i, n) + `<div class="ill pet">${pic(q.img)}</div><p class="dues">${q.a}<br>${q.b}</p><span class="xip">${q.c}</span>`;
   const pas = () => { const q = FRASES[i], bones = [q.m, ...q.ok].map(net); let errors = 0, accent = false;
     pinta(cap(q) + `<form><textarea class="inp" rows="2" aria-label="Escriu una sola frase" placeholder="Escriu una sola frase…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></textarea>${TECLES}<div id="av" aria-live="polite"></div><button class="btn">Comprova</button><button type="button" class="btn alt" id="ns">Dona'm la frase a trossos</button></form>`);
-    enrere(intro3); const inp = $(".inp"); tecles(inp);
+    enrere(intro3, true); const inp = $(".inp"); tecles(inp);
     inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("form").requestSubmit() } };
     $("#ns").onclick = () => trossos(q);
     $("form").onsubmit = e => { e.preventDefault(); const v = net(inp.value); if (!v) return inp.focus();
@@ -369,38 +404,38 @@ function unaFrase() {
       err[tg]++; diu("bad", `${m} ${tag(tg)}${errors > 1 ? "</p><p>Si vols, demana la frase a trossos." : ""}`) } };
   const trossos = q => { const B0 = mix(q.t[0]), fet = []; let e2 = 0;
     pinta(cap(q) + `<div class="linia" aria-live="polite"></div><div class="tiles">${B0.map(x => `<button>${x}</button>`).join("")}</div><div id="av" aria-live="polite"><div class="box"><p>Toca els trossos en ordre.</p></div></div>`);
-    enrere(intro3);
+    enrere(intro3, true);
     $$(".tiles button").forEach(b => b.onclick = () => { const p = [...fet, b.textContent];
       if (q.t.some(o => p.every((x,k) => o[k] === x))) { fet.push(b.textContent); b.style.visibility = "hidden"; b.disabled = true; $(".linia").textContent = majus(fet.join(" ")); $("#av").innerHTML = "";
         if (fet.length < B0.length) return so("tic");
         troc++; rep.push(q.c); so("ok"); return setTimeout(() => { if ($(".linia")) sol(q, e2 > 1 ? "Ja la tens. Repassa-la més endavant." : "Ja la tens!", net(fet.join(" "))) }, 500) }
       e2++; so("ko"); b.classList.remove("sh"); void b.offsetWidth; b.classList.add("sh");
       $("#av").innerHTML = `<div class="box bad"><p>«${b.textContent}» hi va, però més endavant.</p></div>` }) };
-  const sol = (q, cr, v) => { const seva = [q.m, ...q.ok].find(x => pla(net(x)) === pla(v)) || q.m, F = majus(seva).replace(/([^.])$/, "$1."), alt = F !== q.m ? `<p>També es pot dir: ${q.m}</p>` : "";
+  const sol = (q, cr, v) => { if (oberta) vista++; const seva = [q.m, ...q.ok].find(x => pla(net(x)) === pla(v)) || q.m, F = majus(seva).replace(/([^.])$/, "$1."), alt = F !== q.m ? `<p>També es pot dir: ${q.m}</p>` : "";
     pinta(barra("Una sola frase", i, n) + `<div class="ill">${pic(q.img)}</div><p class="model">${F}</p><div class="box ok" style="text-align:center"><b>${cr}</b></div>${alt}<div class="regla">${q.n}</div><p class="mut">La puntuació no te la compto, però mira on van les comes: a l'examen, sí que compten.</p><button class="btn">${i+1 < n ? "Següent" : "Resultats"}</button>`);
-    enrere(intro3); $(".btn").onclick = () => { ++i < n ? pas() : fi() }; $(".btn").focus({preventScroll:true}) };
+    enrere(intro3, true); $(".btn").onclick = () => { ++i < n ? pas() : fi() }; $(".btn").focus({preventScroll:true}) };
   const fi = () => { desa("frases", `${prim} de ${n}`);
-    resultats("Una sola frase", `${prim} de ${n}`, "a la primera", [["Amb més d'un intent", segon], ["Amb la frase a trossos", troc], ["Accents que ballaven", acc]], err, rep.length ? `Repassa: <b>${rep.join(", ")}</b>` : "Cap frase per repassar.", unaFrase, inici) };
+    resultats("Una sola frase", `${prim} de ${n}`, "a la primera", [["Amb més d'un intent", segon], ["Amb la frase a trossos", troc], ["Accents que ballaven", acc], filaTeoria(), filaVista(n)], err, rep.length ? `Repassa: <b>${rep.join(", ")}</b>` : "Cap frase per repassar.", unaFrase, inici) };
   pas();
 }
 
 /* ---------- 4. Endreça la carta ---------- */
 const ressalta = (t, si) => t.replace(/\*(.+?)\*/g, si ? "<u>$1</u>" : "$1");
 function carta() {
-  const P = CARTA.p, n = P.length, err = nouErr(); let fet = 0, prim = 0, error = false, queden = mix(P); const rep = new Set();
+  novaPartida(); const P = CARTA.p, n = P.length, err = nouErr(); let fet = 0, prim = 0, error = false, queden = mix(P); const rep = new Set();
   if (queden[0] === P[0]) queden.push(queden.shift());
   const pas = () => {
     pinta(barra("Endreça la carta", fet, n) + `<div class="carta"><p>${CARTA.sal}</p>${P.slice(0, fet).map((p,k) => `<p class="${k === fet-1 ? "nou" : ""}">${ressalta(p.t)}</p>`).join("")}</div><p style="margin-top:14px"><b>${fet ? "Què va ara?" : "Quin paràgraf va primer?"}</b> · <span class="pt" lang="pt-BR">${fet ? "O que vem agora?" : "Qual vem primeiro?"}</span></p><div id="av" aria-live="polite"></div>${queden.map(p => `<button class="par">${ressalta(p.t)}</button>`).join("")}`);
-    enrere(intro4); if (fet) $(".nou").scrollIntoView({block:"start"});
+    enrere(intro4, true); if (fet) $(".nou").scrollIntoView({block:"start"});
     $$(".par").forEach((b,j) => b.onclick = () => { const p = queden[j];
       if (p === P[fet]) { if (!error) prim++; error = false; fet++; queden = queden.filter(x => x !== p); so("ok"); return fet < n ? pas() : fi1() }
       error = true; err.S++; rep.add(p); so("ko"); $$(".par").forEach(x => x.classList.remove("ko", "sh")); b.classList.add("ko", "sh");
       $("#av").innerHTML = `<div class="box bad"><p><b>Encara no.</b> ${p.h}</p></div>`; mostra($("#av")) }) };
   const fi1 = () => {
     pinta(barra("La carta endreçada") + `<div class="carta"><p>${CARTA.sal}</p>${P.map(p => `<p>${ressalta(p.t, true)}<small>${p.k}</small></p>`).join("")}<p>${CARTA.com}</p></div><p class="mut">Subratllades, les pistes. A l'examen, la teva carta també ha de portar aquest fil.</p><button class="btn">Resultats</button>`);
-    enrere(intro4); $(".btn").onclick = () => { desa("carta", `${prim} de ${n}`);
+    enrere(intro4, true); $(".btn").onclick = () => { desa("carta", `${prim} de ${n}`);
       const c = [...rep].map(p => p.t.match(/\*(.+?)\*/)[1].toLowerCase());
-      resultats("Endreça la carta", `${prim} de ${n}`, "paràgrafs a la primera", [["Intents fallits", err.S]], err, c.length ? `Repassa: <b>${c.join(", ")}</b>` : "Carta endreçada sense cap error.", carta, inici) } };
+      resultats("Endreça la carta", `${prim} de ${n}`, "paràgrafs a la primera", [["Intents fallits", err.S], filaTeoria()], err, c.length ? `Repassa: <b>${c.join(", ")}</b>` : "Carta endreçada sense cap error.", carta, inici) } };
   pas();
 }
 inici();
