@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Els accents</title>
+<style>
+:root{--bg:#f7efe1;--panel:#fffaf1;--ink:#2b2118;--muted:#6f5b45;--line:#e3d2b4;--brown:#6b4a2b;--ochre:#b9821b;--soft:#f6e6c4;--on:#fff;
+--ok:#2f7d45;--oks:#e3f1e5;--bad:#b8322a;--bads:#f9e3df;--p:#04714f;--n:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#1e1812;--panel:#2a221a;--ink:#f3e9d8;--muted:#c9b393;--line:#4a3b2b;--brown:#d8a869;--ochre:#e0ae4a;--soft:#3a2e1c;--on:#1e1812;
+--ok:#6cc487;--oks:#1f3326;--bad:#f08a7e;--bads:#3d2320;--p:#34d399;--n:#8fb1ff}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:12px 16px 32px}
+h1,h2,.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:700;color:var(--brown);margin:0;text-wrap:balance}
+p{margin:8px 0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.pt{font-style:italic;color:var(--p)}
+.mut{color:var(--muted);font-size:.92rem}
+.nav{display:flex;gap:8px;margin-bottom:10px}.nav button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 14px;font-weight:700;color:var(--brown)}.nav .so{margin-left:auto;padding:0 12px}
+.bar{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.bar h2{font-size:1.25rem;flex:1}
+.cnt{font-variant-numeric:tabular-nums;color:var(--muted)}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--ochre)}
+.hero{padding:14px 0 12px}.hero h1{font-size:1.9rem;line-height:1.15}
+.go{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;margin:10px 0}
+.go b{display:block;font:700 1.2rem Georgia,serif;color:var(--brown)}.go .fet{float:right;color:var(--ok);font-size:.88rem;font-weight:700}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--brown);color:var(--on);font-weight:700;padding:12px 16px;margin-top:12px}
+.btn.alt{background:none;color:var(--brown);border:2px solid var(--brown)}
+.pic{display:block;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#f7efe1;border:1px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.passos{padding-left:1.3em;margin:10px 0}.passos li{margin:0 0 12px}.passos li::marker{font-weight:700;color:var(--ochre)}.passos .pt{display:block;font-size:.95rem}
+.klab{margin:8px 0 4px;text-align:center}.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.keys button{min-width:0;height:42px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:0;font-size:1.1rem}
+.box{border-radius:12px;padding:10px 14px;margin-top:12px;background:var(--soft)}.box.ok{background:var(--oks)}.box.bad{background:var(--bads)}
+.box p{margin:4px 0}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border:1.5px solid currentColor;border-radius:99px;padding:1px 9px}
+.P{color:var(--p)}.N{color:var(--n)}
+.tiles .used{visibility:hidden}.tiles .out{opacity:.35;border-style:dashed;text-decoration:line-through}
+.sh{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.regla{border-left:4px solid var(--ochre);padding:2px 0 2px 12px;margin:12px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.frase{font:700 1.5rem/1.25 Georgia,serif;text-align:center;margin:12px 0 14px;color:var(--brown)}
+.op{display:block;width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;margin-top:8px;text-align:left;font-size:1.1rem}
+.op.ok{border-color:var(--ok);background:var(--oks)}.op.ko{border-color:var(--bad);background:var(--bads)}
+.res{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.res h2{font-size:1.35rem}
+.big{font:700 2.2rem/1.1 Georgia,serif;color:var(--ok);margin:8px 0 0;font-variant-numeric:tabular-nums}
+.res table{width:100%;border-collapse:collapse;margin-top:8px}.res td{padding:3px 0;border-top:1px solid var(--line)}.res td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.foot{margin-top:24px;font-size:.8rem;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){.sh{animation:none}}
+.tag.S{color:var(--brown)}td.S{color:var(--brown)}
+.con{font:700 2rem/1.2 Georgia,serif;color:var(--brown);text-align:center;margin:14px 0;text-wrap:balance}
+.cal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cal button{min-height:78px;border:2px solid var(--line);border-top:7px solid var(--ochre);border-radius:12px;background:var(--panel);padding:8px 10px;text-align:left;min-width:0;display:flex;flex-direction:column;justify-content:flex-start}
+.cal button:last-child{grid-column:1/-1}.cal b{display:block;color:var(--brown)}.cal small{color:var(--muted);display:block}.cal .dins{color:var(--ok);font-weight:700;margin-top:3px;font-size:.85rem}
+.cal .ok{border-color:var(--ok);background:var(--oks)}.cal .ko{border-color:var(--bad);background:var(--bads)}
+.txt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;line-height:1.7;margin:0}
+.txt i{font-style:normal;color:var(--muted);border-bottom:2px solid var(--line);padding:0 .9em;white-space:nowrap}.txt i.ara{background:var(--soft);border-color:var(--ochre);color:var(--ink);font-weight:700}
+.txt u,.carta u{text-decoration-color:var(--ok);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}.txt u.ko{text-decoration-color:var(--bad)}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tres .op{text-align:center;padding:8px 4px;font-size:1rem;min-width:0}
+.ill{max-width:200px;margin:12px auto}.ill .pic{max-width:none}.ill.pet{max-width:150px;margin:0 auto}
+.go.que{border:2px solid var(--ochre)}.txu u{text-decoration-color:var(--ok);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}.niv{font-size:1.1rem;margin:18px 0 0}
+.dues{text-align:center;font:700 1.2rem/1.35 Georgia,serif;margin:10px 0 6px;text-wrap:balance}
+.xip{display:table;margin:0 auto 4px;background:var(--soft);border:2px solid var(--ochre);border-radius:99px;padding:3px 16px;font-weight:700;color:var(--brown)}
+textarea.inp{display:block;width:100%;font:inherit;font-size:1.15rem;color:inherit;border:2px solid var(--brown);border-radius:12px;background:var(--panel);padding:10px;margin-top:8px;resize:vertical}textarea:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.linia{min-height:58px;border-bottom:3px solid var(--ochre);font:700 1.2rem/1.4 Georgia,serif;padding:12px 4px 6px;margin-bottom:14px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tiles button{min-height:46px;border:2px solid var(--brown);border-radius:10px;background:var(--panel);padding:6px 14px;font-weight:700}
+.model{font:700 1.35rem/1.35 Georgia,serif;color:var(--ok);text-align:center;margin:12px 0;text-wrap:balance}
+.carta{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.carta p{margin:8px 0;scroll-margin-top:12px}.carta .nou{border-left:4px solid var(--ok);padding-left:10px;margin-left:-14px}.carta small{display:block;color:var(--muted)}
+.par{display:block;width:100%;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;margin-top:8px}.par.ko{border-color:var(--bad);background:var(--bads)}
+.go,.go b{color:var(--ink)}.go b{color:var(--brown)}
+.res td:last-child{white-space:nowrap;padding-left:10px}.nav{gap:6px}.nav button{padding:0 10px;font-size:.95rem;white-space:nowrap}.nav .so{padding:0 9px}.cen{text-align:center}
+u{text-decoration-color:var(--ochre);text-decoration-thickness:3px;text-underline-offset:4px;font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2 .op,.g3 .op{text-align:center;min-width:0}.g3 .op{padding:10px 2px;font-size:1rem}
+.gros{font:700 1.35rem Georgia,serif}.acc .op b{display:block;font:700 2.2rem/1.1 Georgia,serif;color:var(--brown)}
+.buit{display:inline-block;min-width:1.2em;text-align:center;border-bottom:3px solid var(--ochre);color:var(--muted)}
+.sil{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}.sil button{min-height:64px;min-width:54px;border:2px solid var(--brown);border-radius:12px;background:var(--panel);font:700 1.5rem Georgia,serif;padding:8px 12px}
+.sil .ok{border-color:var(--ok);background:var(--oks)}.sil .ko{border-color:var(--bad);background:var(--bads)}button:disabled{color:inherit;opacity:1;cursor:default}
+.sep{text-align:center}.sep b{display:block;font:700 1.45rem/1.3 Georgia,serif}
+.escolta{display:block;margin:0 auto;min-height:46px;border:2px solid var(--ochre);border-radius:99px;background:var(--soft);padding:0 22px;font-weight:700}
+.gran{font:700 1.5rem/1.3 Georgia,serif}
+.tt td{padding:4px 18px 4px 0}.term{background:var(--soft);border-radius:12px;padding:10px 14px;text-align:center;font-weight:700;font-size:1.15rem}
+.cor{line-height:2}.cor button{border:0;background:none;padding:3px 1px;margin:0 -1px;border-radius:5px}.cor .ara{background:var(--soft);outline:2px solid var(--ochre)}.cor .fet{color:var(--ok);font-weight:700}.cor .vist{color:var(--bad);font-weight:700}
+input.inp{display:block;width:100%;font:700 1.3rem Georgia,serif;border:2px solid var(--brown);border-radius:12px;background:var(--panel);padding:10px}
+.keys{grid-template-columns:repeat(9,1fr);margin-top:8px}
+/* Teoria: columna al costat a l'ordinador, panell a baix al mòbil */
+#teoria{position:fixed;z-index:5;background:var(--bg);overflow:auto;overscroll-behavior:contain;left:0;right:0;bottom:0;height:44vh;height:44dvh;border-top:3px solid var(--ochre);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px #0003;padding:0 16px 16px}
+.cap{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:8px 0}.cap button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 14px;font-weight:700;color:var(--brown)}
+.teo[aria-expanded=true]{background:var(--soft);border-color:var(--ochre)}
+.amb{scroll-padding-bottom:46vh}.amb #app{padding-bottom:50vh}
+@media (min-width:900px){#teoria{left:auto;top:0;height:auto;width:400px;border:0;border-left:3px solid var(--ochre);border-radius:0;box-shadow:none}.amb{scroll-padding-bottom:0}.amb body{padding-right:400px}.amb #app{padding-bottom:32px}}
+details{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:0 16px;margin:10px 0}summary{padding:14px 0;font:700 1.15rem Georgia,serif;color:var(--brown);cursor:pointer}details[open]{padding-bottom:12px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<aside id="teoria" aria-label="Teoria" hidden></aside>
+<script>
+/* Textos aprovats el 2026-12-22. Etiquetes: P portuguès, N norma */
+const FITXES = [
+ {nom:"Què és un accent?", h:`<p>Totes les paraules tenen una síl·laba que sona més forta. L'accent gràfic la marca, però només quan les regles ho demanen.</p>
+  <p>En català n'hi ha dos: <b>obert</b> (à, è, ò) i <b>tancat</b> (é, í, ó, ú). No existeixen ni ^ ni ~.</p>
+  <p class="pt" lang="pt-BR">Em português: ^ e ~ não existem em catalão.</p>`},
+ {nom:"La síl·laba forta", h:`<p>Pot ser l'última, la penúltima o l'antepenúltima:</p>
+  <table class="tt"><tr><td><b>Aguda</b></td><td>ca-<u>fè</u></td></tr><tr><td><b>Plana</b></td><td>ca-<u>mi</u>-sa</td></tr><tr><td><b>Esdrúixola</b></td><td><u>mú</u>-si-ca</td></tr></table>
+  <p>Moltes paraules són iguals que en portuguès, però la força hi canvia de lloc: <span class="pt" lang="pt-BR">academia</span> → a-ca-<u>dè</u>-mi-a.</p>`},
+ {nom:"Junts o separats?", h:`<p>Quan es troben dues vocals, de vegades van <b>juntes</b> en una síl·laba (<b>diftong</b>) i de vegades <b>separades</b> en dues (<b>hiat</b>).</p>
+  <div class="regla"><b>Van juntes:</b><br>Vocal + <i>i</i> o <i>u</i>: es-p<u>ai</u>, r<u>ei</u>-na, c<u>au</u>-sa, r<u>iu</u>.<br><i>qu</i> o <i>gu</i> + vocal, quan la <i>u</i> sona: <u>qua</u>-tre, ai-<u>gua</u>, llen-<u>gües</u>.<br>La <i>i</i> al començament o entre vocals: <u>io</u>-gurt, no-<u>ia</u>.</div>
+  <div class="regla"><b>Van separades</b> gairebé totes les altres: t<u>e-a</u>-tre, c<u>u-a</u>, a-v<u>i-ó</u>.</div>
+  <p><b>Compte amb -ia:</b> en català són dues síl·labes: his-tò-r<u>i-a</u>, fa-mí-l<u>i-a</u>. Per això són esdrúixoles i porten accent.</p>
+  <p class="pt" lang="pt-BR">Em português, contamos «his-tó-ria», com três sílabas. Em catalão, são quatro: his-tò-ri-a.</p>
+  <p><b>Per separar una <i>i</i> o una <i>u</i></b> que aniria junta, cal un signe: accent si les regles el permeten (pa-<u>ís</u>) i, si no, dièresi (ra-<u>ïm</u>, pa-<u>ï</u>-sos).</p>`},
+ {nom:"Porta accent o no?", h:`<p>Dotze terminacions manen:</p><p class="term">a, e, i, o, u<br>as, es, is, os, us<br>en, in</p>
+  <p><b>Aguda:</b> porta accent si acaba així. <i>Sofà, aquí, també.</i> Però <i>ciutat</i>, no.</p>
+  <p><b>Plana:</b> al revés, en porta si <b>no</b> acaba així. <i>Fàcil, telèfon.</i> Però <i>casa, examen</i>, no.</p>
+  <p><b>Esdrúixola:</b> sempre. <i>Música, pàgina.</i></p>
+  <p><b>D'una sola síl·laba:</b> no en porta, tret dels quinze de la fitxa 5.</p>
+  <div class="regla"><b>Dues trampes.</b> <i>Espai</i> i <i>europeu</i> acaben en diftong (fitxa 2), no en vocal sola, i no porten accent. I el plural pot canviar-ho tot: <i>avió → avions</i>, <i>examen → exàmens</i>.</div>
+  <p class="pt" lang="pt-BR">Em português: «lápis», «vírus», «táxi» têm acento. Em catalão, não: llapis, virus, taxi.</p>`},
+ {nom:"Obert o tancat?", h:`<p><b>La a</b> sempre és <b>à</b>. <b>La i i la u</b>, sempre <b>í, ú</b>.</p>
+  <p><b>La e i la o</b> poden ser obertes o tancades. En portuguès, <i>é</i> és oberta i <i>ê</i> tancada. En català, l'oberta és <b>è</b> i la tancada, <b>é</b>. Però no n'hi ha prou de girar el signe, perquè de vegades també canvia el so: <span class="pt" lang="pt-BR">você</span> → <i>vostè</i>.</p>
+  <p>Per això, millor per famílies:</p>
+  <div class="regla"><b>Al final, amb e:</b> gairebé sempre <b>è</b> (<i>cafè, vostè, perquè, francès, interès</i>). Amb <b>é</b>: <i>també, només, després, gairebé</i> i els que fan el plural en <span style="white-space:nowrap">-essos</span> (<i>procés, congrés, accés</i>).</div>
+  <div class="regla"><b>Al final, amb o:</b> gairebé sempre <b>ó</b> (<i>avió, cançó, raó</i>). Amb <b>ò</b>: <i>això, allò, però, arròs, repòs</i>.</div>
+  <div class="regla"><b>Més endins de la paraula:</b> gairebé sempre <b>è, ò</b> (<i>època, telèfon, història</i>). Excepcions: <i>església, créixer, néixer, préssec, córrer, estómac, fórmula</i>.</div>`},
+ {nom:"Petits però importants", h:`<p><b>Els quinze diacrítics:</b></p><p class="term">bé, déu, és, mà, més, món, pèl, què, sé, sí, sòl, són, té, ús, vós</p>
+  <p>L'accent els distingeix d'una altra paraula: <i>més</i> <span class="pt" lang="pt-BR">(mais)</span> / <i>mes</i> <span class="pt" lang="pt-BR">(mês)</span>. <i>Mans</i> i <i>mons</i> el perden.</p>
+  <div class="regla">En llibres d'abans del 2017 encara veuràs <i>dóna</i>, <i>sóc</i> o <i>vénen</i>. Ara s'escriuen sense accent: <b>dona, soc, venen</b>.<br><span class="pt" lang="pt-BR">Em livros anteriores a 2017, você ainda vai ver «dóna», «sóc» ou «vénen». Hoje se escrevem sem acento.</span></div>
+  <p><b>La dièresi (ï, ü)</b> fa dues feines. Fa sonar la <i>u</i> a <i>güe, güi, qüe, qüi</i>: <i>llengües, qüestió</i>. I separa dues vocals que anirien juntes: <i>raïm, veïna, països</i>.</p>
+  <p><b>No en porten</b> les paraules que ja duen accent (<i>país, veí</i>), ni <i>-isme</i> i <i>-ista</i> (<i>egoista</i>), ni els infinitius (<i>conduir</i>). Les vocals es diuen separades igualment: e-go-is-ta, con-du-ir.</p>
+  <p class="pt" lang="pt-BR">Em português: «ruína» tem acento; em catalão, trema: ruïna.</p>`},
+ {nom:"Com es repassa un text", h:`<ol class="passos"><li>Busca la síl·laba forta.</li><li>Mira com acaba la paraula.</li><li>Si porta accent, tria: obert o tancat?</li><li>Repassa els petits: <i>és, més, què, té</i>.</li><li>Treu el que no és català: ^, ~ i els accents portuguesos que hi sobren.</li></ol>`}];
+
+/* síl·labes, posició de la forta, portuguès, posició on enganya el portuguès */
+const PICA = [
+ {nom:"Com en portuguès", sub:"Per escalfar", w:[["ca-mi-sa",1,"ca*mi*sa"],["ca-fè",1,"ca*fé*"],["mú-si-ca",0,"*mú*sica"],["a-quí",1,"a*qui*"],["fà-cil",0,"*fá*cil"],["nú-me-ro",0,"*nú*mero"],["a-ni-mal",2,"ani*mal*"],["ci-ne-ma",1,"ci*ne*ma"]]},
+ {nom:"La força es mou", sub:"En portuguès pica en un altre lloc", w:[["po-li-ci-a",2,"po*lí*cia",1],["a-ca-dè-mi-a",2,"acade*mi*a",3],["de-mo-crà-ci-a",2,"democra*ci*a",3],["te-lè-fon",1,"tele*fo*ne",2],["mi-crò-fon",1,"micro*fo*ne",2],["lí-mit",0,"li*mi*te",1],["al·-lèr-gi-a",1,"aler*gi*a",2],["te-rà-pi-a",1,"tera*pi*a",2],["e-pi-dè-mi-a",2,"epide*mi*a",3],["mà-gi-a",0,"ma*gi*a",1],["nos-tàl-gi-a",1,"nostal*gi*a",2],["rú-bri-ca",0,"ru*bri*ca",1]]},
+ {nom:"El portuguès ajuda", sub:"La força és al mateix lloc en totes dues llengües", w:[["fut-bol",1,"fute*bol*"],["xo-fer",1,"cho*fer*"],["e-lit",1,"e*li*te"],["at-mos-fe-ra",2,"atmos*fe*ra"],["me-dul·-la",1,"me*du*la"],["o-ce-à",2,"oce*a*no"]]}];
+
+/* separació bona, dolenta, 1 = diftong i 0 = hiat, per què, etiqueta si falla */
+const VI = "Vocal + i o u: van juntes.", QU = "Després de q o g, la u que sona va junta amb la vocal.", IA = "En català, la i i la a del final són dues síl·labes.";
+const JUNTS = [
+ {nom:"Per començar", sub:"Les regles bàsiques", w:[["es-pai","es-pa-i",1,VI,"N"],["rei-na","re-i-na",1,VI,"N"],["cui-na","cu-i-na",1,VI,"N"],["cau-sa","ca-u-sa",1,VI,"N"],["riu","ri-u",1,VI+" En portuguès, «rio» en té dues: ri-o.","P"],["ai-gua","ai-gu-a",1,QU,"N"],["te-a-tre","tea-tre",0,"La e i la a no fan mai diftong.","N"],["cu-a","cua",0,"La u va junta amb la vocal de darrere quan té una q o una g al davant, i aquí no en té.","N"],["pa-ís","país",0,"L'accent de la í separa les vocals.","N"],["ra-ïm","raïm",0,"La dièresi separa les vocals.","N"]]},
+ {nom:"Amb trampa", sub:"Història, avió, noia…", w:[["his-tò-ri-a","his-tò-ria",0,IA+" En portuguès en comptem tres: his-tó-ria.","P"],["ci-èn-ci-a","ci-èn-cia",0,IA+" En portuguès, ci-ên-cia.","P"],["fa-mí-li-a","fa-mí-lia",0,IA+" En portuguès, fa-mí-lia.","P"],["a-vi-ó","a-vió",0,"La i i la ó van separades, com en portuguès: a-vi-ão.","N"],["io-gurt","i-o-gurt",1,"La i al començament, davant d'una vocal, hi va junta.","N"],["no-ia","no-i-a",1,"La i entre vocals va junta amb la de darrere.","N"],["qua-tre","qu-a-tre",1,QU,"N"],["llen-gües","llen-gü-es",1,QU+" La dièresi només diu que la u sona.","N"],["ru-ï-na","ruï-na",0,"La dièresi separa les vocals.","N"],["eu-ro-peu","eu-ro-pe-u",1,VI,"N"]]}];
+
+/* síl·labes, posició de la forta, portuguès, per què porta accent o no, 1 si l'accent portuguès enganya */
+const LL = "que és a la llista", NL = "que no és a la llista";
+const PORTA = [
+ {nom:"Per començar", sub:"Una regla cada vegada", w:[["so-fà",1,"sofá",`acaba en -a, ${LL}`],["a-quí",1,"aqui",`acaba en -i, ${LL}`,1],["tam-bé",1,"também",`acaba en -e, ${LL}`],["ca-mí",1,"caminho",`acaba en -i, ${LL}`],["ciu-tat",1,"cidade",`acaba en -t, ${NL}`],["a-ni-mal",2,"animal",`acaba en -l, ${NL}`],["ca-sa",0,"casa",`acaba en -a, ${LL}`],["jo-ves",0,"jovens",`acaba en -es, ${LL}`],["e-xa-men",1,"exame",`acaba en -en, ${LL}`],["fà-cil",0,"fácil",`acaba en -l, ${NL}`],["ú-til",0,"útil",`acaba en -l, ${NL}`],["pà-gi-na",0,"página",""]]},
+ {nom:"Amb trampa", sub:"Plurals, diftongs i accents portuguesos", w:[["a-vi-ó",2,"avião",`acaba en -o, ${LL}`],["a-vi-ons",2,"aviões",`acaba en -ons, ${NL}`],["can-çons",1,"canções",`acaba en -ons, ${NL}`],["his-tò-ri-a",1,"história",""],["ci-èn-ci-a",1,"ciência",""],["po-li-ci-a",2,"polícia",`acaba en -a, ${LL}`,1],["e-xà-mens",1,"exames",`acaba en -ens, ${NL}`],["lla-pis",0,"lápis",`acaba en -is, ${LL}`,1],["vi-rus",0,"vírus",`acaba en -us, ${LL}`,1],["ta-xi",0,"táxi",`acaba en -i, ${LL}`,1],["ten-nis",0,"tênis",`acaba en -is, ${LL}`,1],["es-pai",1,"espaço","acaba en diftong, no en vocal sola"],["eu-ro-peu",2,"europeu","acaba en diftong, no en vocal sola"],["fran-ce-sa",1,"francesa",`acaba en -a, ${LL}`]]}];
+
+/* paraula, portuguès, família, etiqueta si falla, [nota si falla] */
+const FAM = {
+ fe:"Al final, amb e: gairebé sempre <b>è</b>.", fé:"És de la llista curta amb <b>é</b>: també, només, després, gairebé.", ss:"El plural fa -essos: processos. Per això porta <b>é</b>.",
+ fo:"Al final, amb o: gairebé sempre <b>ó</b>.", fò:"És de la llista curta amb <b>ò</b>: això, allò, però, arròs, repòs.",
+ me:"Més endins de la paraula: gairebé sempre <b>è</b>.", mo:"Més endins de la paraula: gairebé sempre <b>ò</b>.", ex:"És una de les excepcions: església, créixer, néixer, préssec, córrer, estómac, fórmula."};
+const OBERT = [
+ {nom:"Al final de la paraula", sub:"cafè, avió, això…", w:[["cafè","café","fe","P","«Café» és portuguès. En català, l'oberta s'escriu è."],["vostè","você","fe","P","En portuguès, você té la e tancada. En català s'obre."],["perquè","porque","fe","N"],["francès","francês","fe","P","En portuguès, francês té la e tancada. En català s'obre."],["anglès","inglês","fe","P","En portuguès, inglês té la e tancada. En català s'obre."],["interès","interesse","fe","N"],["també","também","fé","N"],["només","só","fé","N"],["després","depois","fé","N"],["procés","processo","ss","N"],["avió","avião","fo","N"],["cançó","canção","fo","N"],["raó","razão","fo","N"],["però","mas","fò","N"],["això","isso","fò","N"],["arròs","arroz","fò","N"]]},
+ {nom:"Més endins", sub:"època, història, estómac…", w:[["època","época","me","P","«Época» és portuguès. En català, l'oberta s'escriu è."],["crèdit","crédito","me","P","«Crédito» és portuguès. En català, l'oberta s'escriu è."],["telèfon","telefone","me","N"],["ciència","ciência","me","P","En portuguès, ciência té la e tancada."],["història","história","mo","P","En portuguès, la ó és oberta. En català, l'oberta s'escriu ò."],["econòmic","econômico","mo","P","En portuguès, econômico porta ^. En català no hi ha ^."],["pròxim","próximo","mo","P","«Próximo» és portuguès. En català, l'oberta s'escriu ò."],["sòlid","sólido","mo","P","«Sólido» és portuguès. En català, l'oberta s'escriu ò."],["església","igreja","ex","N"],["créixer","crescer","ex","N"],["préssec","pêssego","ex","N"],["estómac","estômago","ex","N"],["fórmula","fórmula","ex","N"],["córrer","correr","ex","N"]]}];
+
+/* frase amb _, bona, dolenta, explicació, etiqueta */
+const PETITS = [
+ {nom:"Diacrítics", sub:"més o mes? què o que?", w:[
+  ["Dona'm la _ per travessar.","mà","ma","<b>Mà</b> és la part del cos. «Ma» és una forma antiga de «la meva».","N"],
+  ["Vull _ pa, si us plau.","més","mes","<b>Més</b> vol dir «mais». «Mes» és «mês».","N"],
+  ["El _ que ve faig vacances.","mes","més","En portuguès, «mês» porta accent. En català, <b>mes</b> no en porta: «més» vol dir «mais».","P"],
+  ["Vol fer la volta al _.","món","mon","<b>Món</b> és «mundo». «Mon» és una forma antiga de «el meu».","N"],
+  ["La Joana _ dos fills.","té","te","<b>Té</b> és del verb tenir: «tem». «Te» és el pronom.","N"],
+  ["Demà _ la torno.","te","té","<b>Te</b> és el pronom: a tu. «Té» és del verb tenir.","N"],
+  ["Els nens _ al parc.","són","son","<b>Són</b> és del verb ser: «são» o «estão». «Son» és «sono».","N"],
+  ["Tinc _, me'n vaig a dormir.","son","són","<b>Son</b> és «sono», les ganes de dormir. «Són» és del verb ser.","N"],
+  ["Ja _ tard.","és","es","<b>És</b> és del verb ser: «é». «Es» és el pronom.","N"],
+  ["La meva veïna _ diu Marta.","es","és","<b>Es</b> és el pronom: «se chama». «És» és del verb ser.","N"],
+  ["Jo no _ nedar.","sé","se","<b>Sé</b> és del verb saber: «sei». «Se» és el pronom.","N"],
+  ["_ vols per sopar?","Què","Que","<b>Què</b> pregunta: quina cosa?","N"],
+  ["El llibre _ llegeixo és molt bo.","que","què","Aquest <b>que</b> no pregunta res: uneix «el llibre» amb «llegeixo».","N"],
+  ["_ plou, ens quedem a casa.","Si","Sí","<b>Si</b> és una condició: «se». «Sí» és el contrari de «no».","N"],
+  ["Balla molt _.","bé","be","<b>Bé</b> és «bem». «Be» és el nom de la lletra b, i també un xai.","N"],
+  ["Hi ha un _ a la sopa!","pèl","pel","<b>Pèl</b> és «pelo», «cabelo». «Pel» és per + el.","N"]]},
+ {nom:"Dièresi", sub:"Amb els dos punts o sense?", w:[
+  ["","qüestió","questió","La u sona: güe, güi, qüe, qüi. El portuguès del Brasil ja no escriu aquests punts («questão»); el català, sí.","P"],
+  ["","llengües","llengues","La u sona: güe, güi, qüe, qüi. Sense els punts seria muda, com a «guerra».","N"],
+  ["","aigua","aigüa","Davant de <b>a</b>, la u ja sona sola. La dièresi només cal davant de e i de i.","N"],
+  ["","guerra","güerra","Aquí la u és muda, com en portuguès. Per això no hi va dièresi.","N"],
+  ["","raïm","raim","La dièresi separa les dues vocals: ra-ïm.","N"],
+  ["","país","païs","Ja porta accent, i amb un signe n'hi ha prou.","N"],
+  ["","països","paisos","La dièresi separa les vocals: pa-ï-sos. La paraula és plana i acaba en -os, o sigui que accent no en pot portar.","N"],
+  ["","veïna","veina","La dièresi separa les vocals: ve-ï-na. En canvi, «veí» ja porta accent.","N"],
+  ["","egoista","egoïsta","Les paraules en -ista i -isme no en porten. En portuguès, «egoísta» té accent.","P"],
+  ["","conduir","conduïr","Els infinitius no en porten.","N"]]}];
+
+/* {malament|bé|etiqueta|explicació} */
+const TEXTOS = [
+ {id:"vei", nom:"El veí nou", t:"Fa un {mês|mes|P|En portuguès, mês. En català no hi ha ^, i «mes» va sense accent.} que tinc un veí nou al pis de dalt. Es diu Tomàs i és {music|músic|N|És plana i acaba en -c: porta accent.}. Toca el piano cada {mati|matí|N|És aguda i acaba en -i: porta accent.}, però mai {desprès|després|N|És de la llista curta amb é: també, només, després, gairebé.} de les deu de la nit. Diumenge em va convidar a un {café|cafè|P|«Café» és portuguès. Al final, amb e, gairebé sempre è.}. {Te|Té|N|És del verb tenir: porta accent. «Te» és el pronom.} una filla que és {polícia|policia|P|En portuguès, polícia. En català la força és a la «ci» i no porta accent.} i un fill que estudia {anglês|anglès|P|En català no hi ha ^. Com francès: è.}. Li agraden els {paisos|països|N|La dièresi separa les vocals: pa-ï-sos.} freds i vol viatjar pel {mon|món|N|«Món» és un dels quinze diacrítics.}."},
+ {id:"carta", nom:"Una carta a la Marta", t:"Hola, Marta! Com va tot? Jo estic molt {be|bé|N|«Bé» és un dels quinze diacrítics.}. Ara visc en un {païs|país|N|Ha de portar accent, i amb un signe n'hi ha prou.} nou i cada dia aprenc coses noves. La setmana passada vaig començar a treballar en una {farmácia|farmàcia|P|«Farmácia» és portuguès. En català, la a sempre és à.}. La feina és interessant, però al principi no entenia {gairebè|gairebé|N|És de la llista curta amb é: també, només, després, gairebé.} res. Quan sona el {telefon|telèfon|N|És plana i acaba en -on: porta accent. Més endins de la paraula, è.}, encara em poso nerviosa! Al vespre vaig a classe. Ja he fet dos {examens|exàmens|N|És plana i acaba en -ens: porta accent, encara que «examen» no en porti.} i el professor diu que progresso molt. {Tambè|També|N|És de la llista curta amb é: també, només, després, gairebé.} he fet amigues: la Júlia, que és enginyera, i l'Anna, que fa {terapia|teràpia|P|«Terapia» és portuguès. En català és esdrúixola: te-rà-pi-a.} amb cavalls. I tu, {que|què|N|Pregunta «quina cosa?»: porta accent.} fas? Encara tens al·lèrgia als gats? {Sí|Si|N|És una condició: sense accent. «Sí» és el contrari de «no».} vens a l'estiu, t'ensenyaré la ciutat. No és gaire gran, però {te|té|N|És del verb tenir: porta accent. «Te» és el pronom.} molta {história|història|P|«História» és portuguès. En català, la o oberta s'escriu ò.}. Una abraçada!"}];
+
+const app = document.getElementById("app");
+const $ = s => app.querySelector(s), $$ = s => [...app.querySelectorAll(s)];
+const mix = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* Treu accents i dièresi; la ç es queda */
+const pla = s => s.normalize("NFD").replace(/[\u0300\u0301\u0302\u0308]/g,"").normalize("NFC");
+const majus = s => s[0].toUpperCase() + s.slice(1);
+const forta = s => s.replace(/\*(.+?)\*/g, "<u>$1</u>");
+let fets = {}; try { fets = JSON.parse(localStorage.getItem("accentuacio") || "{}") } catch (e) {}
+const desa = (k, v) => { fets[k] = v; try { localStorage.setItem("accentuacio", JSON.stringify(fets)) } catch (e) {} };
+const TAG = {P:"Ve del portuguès",N:"Norma del català"};
+const tag = t => `<span class="tag ${t}">${TAG[t]}</span>`;
+const nouErr = () => ({P:0,N:0});
+const pinta = h => { app.innerHTML = h; scrollTo(0,0) };
+const mostra = e => e.scrollIntoView({block:"nearest"});
+let fitxa = 0; // la fitxa que obre el botó «Teoria»
+const barra = (t, i, n) => `<div class="nav"><button class="back">‹ Enrere</button><button class="so"></button><button class="teo">Teoria</button><button class="menu">☰ Menú</button></div><div class="bar"><h2>${t}</h2>${n ? `<span class="cnt">${i+1} de ${n}</span>` : ""}</div>${n ? `<div class="prog"><i style="width:${i/n*100}%"></i></div>` : ""}`;
+
+/* Tornar enrere: botó de la pantalla i també el del mòbil. */
+let tornar = null, guarda = false;
+const marca = () => { if (!guarda) { guarda = true; try { history.pushState({p:1}, "") } catch (e) {} } };
+const enrere = f => { tornar = f || inici; $(".back").onclick = tornar; $(".menu").onclick = inici; botoTeoria(); botoSo(); marca() };
+addEventListener("popstate", () => { guarda = false; tornar ? tornar() : history.back() });
+const teoria = document.getElementById("teoria");
+/* La teoria es queda oberta mentre es juga, fins que s'amaga. «oberta» és el que vol qui juga; cap = pantalla sense panell */
+let oberta = false, pintada = -1;
+/* Recompte per als resultats: vegades que s'ha obert durant la ronda i si s'ha vist abans de respondre. No resta punts */
+let obertes = 0, vista = false;
+const novaRonda = () => { obertes = oberta ? 1 : 0; vista = oberta };
+const cops = n => n ? `${n} cop${n > 1 ? "s" : ""}` : "cap cop";
+function panell(cap) {
+  const si = oberta && !cap, b = $(".teo"); teoria.hidden = !si; document.documentElement.classList.toggle("amb", si);
+  if (b) { b.hidden = !!cap; b.setAttribute("aria-expanded", si) }
+  if (!si || pintada === fitxa) return; pintada = fitxa;
+  const F = (f, i) => `<details${i === fitxa ? " open" : ""}><summary>${i}. ${f.nom}</summary>${f.h}</details>`, L = FITXES.map(F);
+  teoria.innerHTML = `<div class="cap"><h2>Teoria</h2><button>✕ Amaga</button></div>${L.splice(fitxa, 1)}${L.join("")}`;
+  teoria.querySelector("button").onclick = () => { oberta = false; panell() }; teoria.scrollTop = 0;
+}
+const botoTeoria = () => { $(".teo").onclick = () => { oberta = !oberta; if (oberta) { obertes++; vista = true } panell() }; panell() };
+
+/* Sons: fets amb el mateix navegador, sense cap fitxer */
+let mut = !!fets.mut, ac = null;
+const so = k => { if (mut) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+    const N = {ok:[[660,0,.12],[880,.1,.2]], ko:[[220,0,.16],[165,.14,.26]], mig:[[520,0,.14],[520,.17,.14]], fi:[[523,0,.14],[659,.13,.14],[784,.26,.14],[1047,.39,.35]]}[k];
+    N.forEach(([f,t,d]) => { const o = ac.createOscillator(), g = ac.createGain(), a = ac.currentTime + t;
+      o.type = k === "ko" ? "triangle" : "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(.2, a+.015); g.gain.exponentialRampToValueAtTime(.001, a+d);
+      o.connect(g).connect(ac.destination); o.start(a); o.stop(a+d+.02) }) } catch (e) {} };
+const botoSo = () => { const b = $(".so"), p = () => { b.textContent = mut ? "🔇" : "🔊"; b.setAttribute("aria-label", mut ? "Activa el so" : "Silencia el so") }; p();
+  b.onclick = () => { mut = !mut; desa("mut", mut); p(); so("ok") } };
+
+/* «Escolta»: la veu catalana del mateix dispositiu. Si no en té cap, el botó no surt */
+const parla = window.speechSynthesis;
+const veu = () => { try { return parla.getVoices().find(v => /^ca([-_]|$)/i.test(v.lang)) } catch (e) {} };
+const ensenyaEscolta = () => { const b = $(".escolta"); if (b) b.hidden = !veu() };
+if (parla && parla.addEventListener) parla.addEventListener("voiceschanged", ensenyaEscolta);
+const escolta = w => { const v = veu(); if (!v) return; parla.cancel(); const u = new SpeechSynthesisUtterance(w); u.voice = v; u.lang = v.lang; u.rate = .8; parla.speak(u) };
+
+/* Pantalles comunes: fitxa de teoria, com es juga, tria de tanda */
+const llegeix = (k, seg) => { fitxa = k; pinta(barra(FITXES[k].nom) + `<div class="fitxa">${FITXES[k].h}</div><button class="btn">${k ? "Ja ho he llegit" : "Comencem pel pas 1"}</button>`); enrere(); panell(true); $(".btn").onclick = seg };
+const intro = (t, passos, seg, torna) => { pinta(barra(t) + `<p><b>Com es juga</b> · <span class="pt">Como se joga</span></p><ol class="passos">${passos.map(p => `<li>${p[0]}<span class="pt" lang="pt-BR">${p[1]}</span></li>`).join("")}</ol><button class="btn">Comencem</button>`);
+  enrere(torna); $(".btn").onclick = seg };
+const PASSOS = [
+ {nom:"On pica?", sub:"Toca la síl·laba forta.", k:"pica", L:PICA, fn:onPica, uni:"paraules", com:[
+  ["Llegeix la paraula en veu alta i toca la síl·laba que sona més forta.","Leia a palavra em voz alta e toque na sílaba que soa mais forte."],
+  ["Hem amagat els accents perquè no et donin la resposta. Els veuràs després de tocar.","Escondemos os acentos para não entregar a resposta. Você vai vê-los depois de tocar."],
+  ["Si dubtes, toca «Teoria»: la fitxa surt al costat o a sota de l'exercici, i la pots amagar quan vulguis.","Na dúvida, toque em «Teoria»: a ficha aparece ao lado ou embaixo do exercício, e você pode escondê-la quando quiser."],
+  ["Si surt el botó «Escolta», el teu mòbil et diu la paraula.","Se aparecer o botão «Escolta», o seu celular fala a palavra."]]},
+ {nom:"Junts o separats?", sub:"Diftongs i hiats: compta les síl·labes.", k:"junts", L:JUNTS, fn:junts, uni:"paraules", com:[
+  ["Tens una paraula separada en síl·labes de dues maneres. Tria la bona.","Você tem uma palavra separada em sílabas de dois jeitos. Escolha o certo."],
+  ["No cal que memoritzis els noms «diftong» i «hiat». L'important és comptar bé les síl·labes.","Não precisa decorar os nomes «ditongo» e «hiato». O importante é contar bem as sílabas."]]},
+ {nom:"Porta accent o no?", sub:"Aguda, plana o esdrúixola.", k:"porta", L:PORTA, fn:portaAccent, uni:"paraules", com:[
+  ["La síl·laba forta ja està marcada. Primer digues si la paraula és aguda, plana o esdrúixola.","A sílaba forte já está marcada. Primeiro diga se a palavra é oxítona, paroxítona ou proparoxítona."],
+  ["Després mira com acaba i decideix si porta accent.","Depois veja como ela termina e decida se leva acento."]]},
+ {nom:"Obert o tancat?", sub:"è o é, ò o ó.", k:"obert", L:OBERT, fn:obertTancat, uni:"paraules", com:[
+  ["A cada paraula li falta la vocal accentuada. Tria l'accent que hi va.","Em cada palavra falta a vogal acentuada. Escolha o acento certo."],
+  ["Al costat tens la paraula portuguesa. De vegades ajuda i de vegades enganya.","Ao lado está a palavra em português. Às vezes ajuda, às vezes engana."]]},
+ {nom:"Petits però importants", sub:"Diacrítics i dièresi.", k:"petits", L:PETITS, fn:petits, uni:"preguntes", com:[
+  ["Tria la forma bona. Només canvia un signe, però canvia la paraula.","Escolha a forma certa. Só muda um sinal, mas muda a palavra."],
+  ["Als diacrítics, llegeix la frase sencera abans de triar.","Nos diacríticos, leia a frase inteira antes de escolher."]]},
+ {nom:"La correctora", sub:"Troba els errors d'un text i corregeix-los.", k:"corr", L:TEXTOS.map(t => ({nom:t.nom, w:t.t.match(/\{/g)})), fn:correctora, uni:"errors", com:[
+  ["Aquest text té accents que falten, que sobren o que són d'una altra llengua. Toca la paraula que estigui malament.","Este texto tem acentos que faltam, que sobram ou que são de outra língua. Toque na palavra errada."],
+  ["Escriu-la bé i comprova-la.","Escreva a palavra certa e confira."],
+  ["Si no en trobes més, demana una pista.","Se não achar mais nenhuma, peça uma pista."]]}];
+const comenca = p => llegeix(p+1, () => com(p));
+const com = p => intro(PASSOS[p].nom, PASSOS[p].com, () => tria(p), () => comenca(p));
+function tria(p) { const P = PASSOS[p]; fitxa = p+1;
+  pinta(barra(P.nom) + P.L.map((x,i) => `<button class="go">${fets[P.k+i] ? `<span class="fet">✓ ${fets[P.k+i]}</span>` : ""}<b>${x.nom}</b>${x.sub ? x.sub + " · " : ""}${x.w.length} ${P.uni}</button>`).join(""));
+  enrere(() => com(p)); $$(".go").forEach((b,i) => b.onclick = () => P.fn(i)) }
+function inici() {
+  tornar = null; fitxa = 0;
+  const f = P => { const n = P.L.filter((_,i) => fets[P.k+i]).length; return n ? `<span class="fet">✓ ${n} de ${P.L.length}</span>` : "" };
+  pinta(`<div class="nav"><button class="so"></button><button class="teo">Teoria</button></div><div class="hero"><h1>Els accents</h1><p>Sis passos, de trobar la síl·laba forta a corregir un text sencer.</p><p class="pt" lang="pt-BR">Seis passos, de achar a sílaba forte até corrigir um texto inteiro.</p></div>
+  <button class="go que"><b>Què és un accent?</b>Comença per aquí. <span class="pt" lang="pt-BR">Comece por aqui.</span></button>${PASSOS.map((P,i) => `<button class="go">${f(P)}<b>${i+1}. ${P.nom}</b>${P.sub}</button>`).join("")}
+  <button class="go que">${fets.mixta ? `<span class="fet">✓ ${fets.mixta}</span>` : ""}<b>Partida barrejada</b>10 preguntes a l'atzar, diferents cada vegada.</button>`);
+  botoSo(); botoTeoria();
+  $$(".go").forEach((b,i) => b.onclick = () => i > PASSOS.length ? introMixta() : i ? comenca(i-1) : llegeix(0, () => comenca(0)));
+}
+
+/* ---------- Resultats (per capturar) ---------- */
+function resultats(p, ti, gran, sub, files, err, rep) {
+  const mixta = p === null, P = PASSOS[p], torna = mixta ? inici : () => tria(p); desa(mixta ? "mixta" : P.k + ti, gran); so("fi"); const d = new Date().toLocaleDateString("ca-ES", {day:"numeric", month:"long", year:"numeric"});
+  pinta(barra("Resultats") + `<div class="res"><h2>${mixta ? "Partida barrejada" : `${P.nom} · ${P.L[ti].nom}`}</h2><div class="mut">${d}</div><p class="big">${gran}</p><div>${sub}</div>
+    <table>${[...files, ["Teoria consultada", cops(obertes)]].map(f => `<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join("")}</table>
+    <p style="margin:14px 0 0"><b>D'on venen els errors</b></p><table>${Object.keys(TAG).map(k => `<tr><td class="${k}">${TAG[k]}</td><td>${err[k]}</td></tr>`).join("")}</table>
+    <p>${rep.length ? `Repassa: <b>${[...new Set(rep)].join(", ")}</b>` : "Res per repassar."}</p></div>
+    <p class="mut">Fes una captura d'aquesta pantalla i lliura-la al Classroom.<br><span class="pt" lang="pt-BR">Tire um print desta tela e entregue no Classroom.</span></p>
+    <button class="btn" id="re">Torna-hi</button><button class="btn alt" id="to">Torna al menú del joc</button>`);
+  enrere(torna); panell(true); $("#re").onclick = () => mixta ? ronda(null) : P.fn(ti); $("#to").onclick = torna;
+}
+/* Passos 1 a 5: una ronda i, al final, un repàs de les fallades.
+   dibuixa(q, final) pinta la pregunta i crida final(encert, etiqueta, explicació) una sola vegada */
+const PREGUNTA = []; // per pas: com es diu cada pregunta i com es pinta
+/* Memòria de fallades, només al dispositiu: de 0 a 3 per pregunta. Falla +1, encert a la primera −1 */
+const clau = x => PASSOS[x.p].k + ":" + PREGUNTA[x.p].nom(x.q);
+const recorda = (x, ok) => { const M = fets.falla || {}, k = clau(x), v = Math.max(0, Math.min(3, (M[k] || 0) + (ok ? -1 : 1))); if (v) M[k] = v; else delete M[k]; desa("falla", M) };
+/* 10 preguntes: una de cada pas i la resta a l'atzar; com més s'ha fallat, més possibilitats de sortir.
+   Les de l'última partida que ja sap gairebé no es repeteixen */
+function barreja(n) {
+  const tot = PASSOS.slice(0, 5).flatMap((P, p) => P.L.flatMap(t => t.w.map(q => ({p, q})))), M = fets.falla || {}, U = fets.ultima || [], tria = [];
+  const treu = L => { const pes = x => { const k = clau(x); return M[k] ? 1 + 3 * M[k] : U.includes(k) ? .1 : 1 }; let a = Math.random() * L.reduce((s, x) => s + pes(x), 0); const x = L.find(x => (a -= pes(x)) < 0) || L[L.length-1]; tria.push(x); tot.splice(tot.indexOf(x), 1) };
+  for (let p = 0; p < 5; p++) treu(tot.filter(x => x.p === p));
+  while (tria.length < n) treu(tot);
+  desa("ultima", tria.map(clau)); return mix(tria);
+}
+/* p = null: partida barrejada */
+function ronda(p, ti) {
+  const mixta = p === null, cua = mixta ? barreja(10) : mix(PASSOS[p].L[ti].w).map(q => ({p, q})), n = cua.length, err = nouErr(), rep = []; let i = 0, prim = 0, recup = 0, amb = 0; novaRonda();
+  const pas = () => { const segona = i >= n, x = cua[i]; vista = oberta; fitxa = x.p + 1;
+    pinta((segona ? barra("Repàs", i-n, cua.length-n) : barra(mixta ? "Partida barrejada" : PASSOS[p].L[ti].nom, i, n)) + `<div id="q"></div><div id="av" aria-live="polite"></div>`);
+    enrere(mixta ? introMixta : () => tria(p));
+    PREGUNTA[x.p].dibuixa(x.q, (ok, tg, h) => { so(ok ? "ok" : "ko"); if (vista && !segona) amb++;
+      if (!segona) recorda(x, ok);
+      if (ok) segona ? recup++ : prim++; else if (!segona) { rep.push(x); err[tg]++ }
+      $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}">${ok ? "<p><b>Molt bé!</b></p>" : `<p><b>No ben bé.</b> ${tag(tg)}</p>`}${h}</div><button class="btn">Següent</button>`;
+      $("#av .btn").onclick = seg; mostra($("#av .btn")) }) };
+  const seg = () => { if (++i === n && rep.length) cua.push(...mix(rep));
+    if (i < cua.length) return pas();
+    resultats(p, ti, `${prim} de ${n}`, "a la primera", [...(rep.length ? [["Recuperades al repàs", `${recup} de ${rep.length}`]] : []), ["Respostes amb la teoria a la vista", `${amb} de ${n}`]], err, rep.map(x => PREGUNTA[x.p].nom(x.q))) };
+  pas();
+}
+const introMixta = () => { fitxa = 0; intro("Partida barrejada", [
+  ["Són 10 preguntes a l'atzar dels cinc primers passos. Cada partida és diferent.","São 10 perguntas sorteadas dos cinco primeiros passos. Cada partida é diferente."],
+  ["Les que falles tornen a sortir més sovint, fins que les saps.","As que você erra voltam a aparecer mais vezes, até você aprender."],
+  ["El teu mòbil recorda les fallades. Si canvies d'aparell, comença de zero.","O seu celular lembra os erros. Se trocar de aparelho, começa do zero."]], () => ronda(null)) };
+const junta = s => s.replace(/-/g, "");
+const TIPUS = ["Aguda","Plana","Esdrúixola"];
+/* El tipus surt de comptar síl·labes des del final */
+const tipus = q => q[0].split("-").length - 1 - q[1];
+const marcada = (q, neta) => q[0].split("-").map((s,k) => { const x = neta ? pla(s) : s; return k === q[1] ? `<u>${x}</u>` : x }).join("");
+
+/* ---------- 1. On pica? ---------- */
+function onPica(ti) { ronda(0, ti) }
+PREGUNTA[0] = {nom:q => junta(q[0]), dibuixa:(q, final) => { const S = q[0].split("-");
+    $("#q").innerHTML = `<p class="mut cen">Quina síl·laba sona més forta?</p><div class="sil">${S.map(s => `<button>${pla(s)}</button>`).join("")}</div><button class="escolta" hidden>🔈 Escolta</button>`;
+    ensenyaEscolta(); $(".escolta").onclick = () => escolta(junta(q[0]));
+    const B = $$(".sil button"); B.forEach((b,j) => b.onclick = () => { const ok = j === q[1];
+      B.forEach((x,k) => { x.disabled = true; x.textContent = S[k] }); B[q[1]].classList.add("ok"); if (!ok) b.classList.add("ko");
+      const tg = !ok && j === q[3] ? "P" : "N";
+      final(ok, tg, `<p class="gran">${marcada(q)}</p><p>${TIPUS[tipus(q)]}: la força és a ${["l'última","la penúltima","l'antepenúltima"][tipus(q)]} síl·laba.</p><p>En portuguès: <span class="pt" lang="pt-BR">${forta(q[2])}</span></p>`) }) }};
+/* ---------- 2. Junts o separats? ---------- */
+function junts(ti) { ronda(1, ti) }
+PREGUNTA[1] = {nom:q => junta(q[0]), dibuixa:(q, final) => { const O = mix([q[0], q[1]]), num = o => { const k = o.split("-").length; return k + (k > 1 ? " síl·labes" : " síl·laba") };
+    $("#q").innerHTML = `<p class="con">${junta(q[0])}</p><p class="mut cen">Quina és la bona separació?</p>${O.map(o => `<button class="op sep"><b>${o}</b>${num(o)}</button>`).join("")}`;
+    const B = $$(".op"); B.forEach((b,j) => b.onclick = () => { const ok = O[j] === q[0]; B.forEach(x => x.disabled = true); B[O.indexOf(q[0])].classList.add("ok"); if (!ok) b.classList.add("ko");
+      final(ok, q[4], `<p class="gran">${q[0]}</p><p><b>${q[2] ? "Juntes: diftong." : "Separades: hiat."}</b> ${q[3]}</p>`) }) }};
+/* ---------- 3. Porta accent o no? ---------- */
+function portaAccent(ti) { ronda(2, ti) }
+PREGUNTA[2] = {nom:q => junta(q[0]), dibuixa:(q, final) => { const T = tipus(q), w = junta(q[0]), en = w !== pla(w); let okT;
+    $("#q").innerHTML = `<p class="con">${marcada(q, true)}</p><p class="mut cen">1. Com és?</p><div class="g3">${TIPUS.map(t => `<button class="op">${t}</button>`).join("")}</div><div id="q2"></div>`;
+    const B = $$(".op"); B.forEach((b,j) => b.onclick = () => { okT = j === T; B.forEach(x => x.disabled = true); B[T].classList.add("ok"); if (!okT) { b.classList.add("ko"); so("mig") }
+      $("#q2").innerHTML = `<p class="mut cen">2. Porta accent?</p><div class="g2"><button class="op">Sí</button><button class="op">No</button></div>`;
+      const D = $$("#q2 .op"); mostra(D[0]); D.forEach((c,k) => c.onclick = () => { const okA = (k === 0) === en; D.forEach(x => x.disabled = true); D[en ? 0 : 1].classList.add("ok"); if (!okA) c.classList.add("ko");
+        final(okT && okA, !okA && q[4] ? "P" : "N", `${okT ? "" : `<p>És ${TIPUS[T].toLowerCase()}: compta les síl·labes des del final.</p>`}<p class="gran">${w}</p><p>${TIPUS[T]}${q[3] ? ` i ${q[3]}: ${en ? "porta" : "no porta"} accent.` : ": sempre porta accent."}</p><p>En portuguès: <span class="pt" lang="pt-BR">${q[2]}</span></p>`) }) }) }};
+/* ---------- 4. Obert o tancat? ---------- */
+function obertTancat(ti) { ronda(3, ti) }
+PREGUNTA[3] = {nom:q => q[0], dibuixa:(q, final) => { const v = q[0].match(/[èéòó]/)[0], O = "èé".includes(v) ? ["è","é"] : ["ò","ó"];
+    $("#q").innerHTML = `<p class="con">${q[0].replace(v, '<span class="buit">?</span>')}</p><p class="cen">En portuguès: <span class="pt" lang="pt-BR">${q[1]}</span></p><div class="g2 acc">${O.map((o,k) => `<button class="op"><b>${o}</b>${k ? "tancat" : "obert"}</button>`).join("")}</div>`;
+    const B = $$(".op"); B.forEach((b,j) => b.onclick = () => { const ok = O[j] === v; B.forEach(x => x.disabled = true); B[O.indexOf(v)].classList.add("ok"); if (!ok) b.classList.add("ko");
+      $(".con").innerHTML = q[0].replace(v, `<u>${v}</u>`);
+      final(ok, q[3], `<p>${!ok && q[4] ? q[4] + " " : ""}${FAM[q[2]]}</p>`) }) }};
+/* ---------- 5. Petits però importants ---------- */
+function petits(ti) { ronda(4, ti) }
+PREGUNTA[4] = {nom:q => q[1].toLowerCase(), dibuixa:(q, final) => { const O = mix([q[1], q[2]]);
+    $("#q").innerHTML = (q[0] ? `<p class="frase">${q[0].replace("_", '<span class="buit">?</span>')}</p>` : `<p class="mut cen">Quina és la bona?</p>`) + `<div class="g2">${O.map(o => `<button class="op gros">${o}</button>`).join("")}</div>`;
+    const B = $$(".op"); B.forEach((b,j) => b.onclick = () => { const ok = O[j] === q[1]; B.forEach(x => x.disabled = true); B[O.indexOf(q[1])].classList.add("ok"); if (!ok) b.classList.add("ko");
+      if (q[0]) $(".frase").innerHTML = q[0].replace("_", `<u>${q[1]}</u>`);
+      final(ok, q[4], `<p>${q[3]}</p>`) }) }};
+/* ---------- 6. La correctora ---------- */
+const TECLES = `<div class="keys">${["à","è","é","í","ï","ò","ó","ú","ü"].map(c => `<button type="button">${c}</button>`).join("")}</div>`;
+const net = s => s.trim().toLowerCase().normalize("NFC");
+function correctora(ti) {
+  const T = TEXTOS[ti], E = [], err = nouErr(), rep = []; let prim = 0, pistes = 0, falses = 0, obert = null; novaRonda();
+  /* Els trossos entre claus són errors; la resta es parteix per espais i cada paraula es pot tocar */
+  const cos = T.t.split(/(\{.+?\})/).map(x => { if (x[0] === "{") { const [mal, be, tg, ex] = x.slice(1,-1).split("|"); E.push({mal, be, tg, ex}); return `<button data-e="${E.length-1}">${mal}</button>` }
+    return x.replace(/[\p{L}·'’-]*\p{L}/gu, w => `<button>${w}</button>`) }).join("");
+  const n = E.length, fets5 = () => E.filter(e => e.fet).length;
+  pinta(barra(T.nom) + `<p class="mut"><b id="cnt"></b></p><p class="txt cor">${cos}</p><div id="av" aria-live="polite"><div class="box"><p>Llegeix el text i toca una paraula que estigui malament.</p></div></div><button class="btn alt" id="pi">Dona'm una pista</button>`);
+  enrere(() => tria(5));
+  const compta = () => { $("#cnt").textContent = `${fets5()} de ${n} errors corregits` }; compta();
+  const av = (c, h) => { $("#av").innerHTML = `<div class="box ${c}">${h}</div>` };
+  const obre = (e, b) => { obert = e; $$(".cor .ara").forEach(x => x.classList.remove("ara")); b.classList.add("ara");
+    $("#av").innerHTML = `<form class="box"><p><b>Com s'escriu bé?</b></p><input class="inp" aria-label="Escriu la paraula corregida" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">${TECLES}<div id="dir"></div><button class="btn">Comprova</button></form>`;
+    const inp = $(".inp"); inp.value = e.mal; $$(".keys button").forEach(k => { k.onpointerdown = x => x.preventDefault(); k.onclick = () => { inp.setRangeText(k.textContent, inp.selectionStart, inp.selectionEnd, "end"); inp.focus() } });
+    inp.focus({preventScroll:true}); inp.setSelectionRange(e.mal.length, e.mal.length); mostra($("#av .btn"));
+    $("#av form").onsubmit = x => { x.preventDefault(); const v = net(inp.value); if (!v) return;
+      if (v === net(e.be)) return tanca(e, b, true);
+      if (v === net(e.mal)) { $("#dir").innerHTML = "<p>Encara està igual. Canvia-hi el signe.</p>"; return }
+      e.int = (e.int || 0) + 1; so("ko"); if (e.int > 1) return tanca(e, b, false);
+      $("#dir").innerHTML = pla(v) === pla(net(e.be)) ? "<p>Les lletres hi són, però el signe no és aquest. Torna-ho a provar.</p>" : "<p>Només has de canviar accents o dièresis, no pas les lletres.</p>" } };
+  const tanca = (e, b, ok) => { e.fet = true; obert = null; b.textContent = e.be; b.classList.remove("ara"); b.classList.add(ok ? "fet" : "vist");
+    if (ok && !e.int && !e.pista) prim++; else { err[e.tg]++; rep.push(e.be.toLowerCase()) }
+    if (ok) so("ok"); compta();
+    av(ok ? "ok" : "bad", `<p><b>${ok ? "Corregida!" : "S'escriu així:"} ${e.be}</b> ${tag(e.tg)}</p><p>${e.ex}</p>${fets5() < n ? "<p>Busca'n una altra.</p>" : ""}`);
+    if (fets5() === n) { $("#pi").textContent = "Resultats"; $("#pi").className = "btn"; $("#pi").onclick = fi }
+    mostra($("#av")) };
+  $$(".cor button").forEach(b => b.onclick = () => { const e = E[b.dataset.e];
+    if (e && !e.fet) return obre(e, b);
+    if (e || fets5() === n) return;
+    falses++; so("mig"); obert = null; $$(".cor .ara").forEach(x => x.classList.remove("ara")); av("", `<p>«${b.textContent}» ja està bé. Busca'n una altra.</p>`); mostra($("#av")) });
+  $("#pi").onclick = () => { const k = obert ? E.indexOf(obert) : E.findIndex(e => !e.fet), e = E[k], b = $(`.cor [data-e="${k}"]`);
+    if (!e.pista) { e.pista = true; pistes++ }
+    obre(e, b); $("#dir").innerHTML = `<p>${e.ex}</p>`; b.scrollIntoView({block:"center"}) };
+  const fi = () => resultats(5, ti, `${prim} de ${n}`, "trobats i corregits sense ajuda", [["Amb pista", pistes], ["Paraules bones que has tocat", falses]], err, rep);
+}
+inici();
+</script>
+</body>
+</html>
