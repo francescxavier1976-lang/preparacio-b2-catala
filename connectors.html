@@ -6,9 +6,9 @@
 <title>Connectors</title>
 <style>
 :root{--bg:#f7efe1;--panel:#fffaf1;--ink:#2b2118;--muted:#6f5b45;--line:#e3d2b4;--brown:#6b4a2b;--ochre:#b9821b;--soft:#f6e6c4;--on:#fff;
---ok:#2f7d45;--oks:#e3f1e5;--bad:#b8322a;--bads:#f9e3df;--c:#b4420c;--p:#04714f;--cp:#6d33c9;--n:#1d4ed8}
+--ok:#2f7d45;--oks:#e3f1e5;--bad:#b8322a;--bads:#f9e3df;--p:#04714f;--n:#1d4ed8}
 @media (prefers-color-scheme:dark){:root{--bg:#1e1812;--panel:#2a221a;--ink:#f3e9d8;--muted:#c9b393;--line:#4a3b2b;--brown:#d8a869;--ochre:#e0ae4a;--soft:#3a2e1c;--on:#1e1812;
---ok:#6cc487;--oks:#1f3326;--bad:#f08a7e;--bads:#3d2320;--c:#fb923c;--p:#34d399;--cp:#b79bff;--n:#8fb1ff}}
+--ok:#6cc487;--oks:#1f3326;--bad:#f08a7e;--bads:#3d2320;--p:#34d399;--n:#8fb1ff}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-
 .box{border-radius:12px;padding:10px 14px;margin-top:12px;background:var(--soft)}.box.ok{background:var(--oks)}.box.bad{background:var(--bads)}
 .box p{margin:4px 0}
 .tag{display:inline-block;font-size:.78rem;font-weight:700;border:1.5px solid currentColor;border-radius:99px;padding:1px 9px}
-.C{color:var(--c)}.P{color:var(--p)}.CP{color:var(--cp)}.N{color:var(--n)}
+.P{color:var(--p)}.N{color:var(--n)}
 .tiles .used{visibility:hidden}.tiles .out{opacity:.35;border-style:dashed;text-decoration:line-through}
 .sh{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .regla{border-left:4px solid var(--ochre);padding:2px 0 2px 12px;margin:12px 0}
@@ -47,7 +47,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-
 .res{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .res h2{font-size:1.35rem}
 .big{font:700 2.2rem/1.1 Georgia,serif;color:var(--ok);margin:8px 0 0;font-variant-numeric:tabular-nums}
-.res table{width:100%;border-collapse:collapse;margin-top:8px}.res td{padding:3px 0;border-top:1px solid var(--line)}.res td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.res table{width:100%;border-collapse:collapse;margin-top:8px}.res td{padding:3px 0;border-top:1px solid var(--line)}.res td:last-child{white-space:nowrap;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .foot{margin-top:24px;font-size:.8rem;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion:reduce){.sh{animation:none}}
 .tag.S{color:var(--brown)}td.S{color:var(--brown)}
@@ -87,7 +87,7 @@ summary small{display:block;font:400 .92rem/1.4 system-ui,-apple-system,"Segoe U
 <main id="app"></main>
 <aside id="teoria" aria-label="Teoria" hidden></aside>
 <script>
-/* Llista i textos aprovats el 2026-12-22. Etiquetes: P portuguès, C castellà, CP tots dos, N norma, S sentit */
+/* Llista i textos aprovats el 2026-12-22. Etiquetes: P portuguès, N norma, S sentit */
 const CALAIXOS = {causa:["Causa","Per què passa?"], cons:["Conseqüència","I què en resulta?"], cont:["Contrast","Dues idees que xoquen"], afeg:["Afegir","I encara més"], ordre:["Ordenar","Organitza el text"]};
 const FAMILIES = [
  {nom:"Tanda 1", sub:"Els més habituals", w:[
@@ -126,18 +126,18 @@ const TEXTOS = [
   {"ex": "Corregeix la negació: no amb autobús, sinó a peu.", "o": [["sinó"], ["però", "P", "En portuguès totes dues són «mas». Quan corregeixes una negació, en català és «sinó»."], ["si no", "N", "Separat és una condició: «si no vens, m'enfado». Aquí va junt i amb accent."]]}, 
   {"ex": "Primer, després i, finalment: tanca la llista.", "o": [["finalment"], ["perquè", "S", "No s'explica cap causa: és l'últim pas de la llista."], ["però", "S", "No hi ha contrast: és l'últim pas de la llista."]]}]},
  {"id": "ball", "nom": "La classe de ball", "niv": 1, "img": "tl", "t": "Fa dos mesos que vaig a classe de ball. _ treballo al matí, hi vaig a la tarda. Al principi em feia vergonya, _ ara m'ho passo molt bé. La professora és simpàtica i, _, explica molt bé. El meu home no balla _ té mal als genolls. A mi m'agrada la salsa; a la meva amiga, _, li agrada més el tango. El mes que ve fem una festa, _ he de practicar molt!", "b": [
-  {"ex": "Primer la causa i després el resultat: «com que» va al davant.", "o": [["Com que"], ["Com", "CP", "«Como» és portuguès i castellà. En català, la causa necessita el «que»: com que."], ["Però", "S", "No hi ha contrast: treballar al matí és la causa d'anar-hi a la tarda."]]}, 
+  {"ex": "Primer la causa i després el resultat: «com que» va al davant.", "o": [["Com que"], ["Com", "P", "«Como» és portuguès. En català, la causa necessita el «que»: com que."], ["Però", "S", "No hi ha contrast: treballar al matí és la causa d'anar-hi a la tarda."]]}, 
   {"ex": "Abans vergonya, ara diversió: contrast.", "o": [["però"], ["sinó", "P", "En portuguès totes dues són «mas». «Sinó» només corregeix una negació, i aquí no n'hi ha cap."], ["perquè", "S", "Passar-s'ho bé ara no és la causa de la vergonya d'abans."]]}, 
   {"ex": "Suma una altra qualitat de la professora.", "o": [["a més"], ["en canvi", "S", "No hi ha contrast: són dues qualitats bones."], ["tampoc", "S", "«Tampoc» acompanya una negació, i aquí tot és positiu."]]}, 
-  {"ex": "El mal als genolls és la causa de no ballar.", "o": [["perquè"], ["però", "S", "No hi ha contrast: el mal als genolls és el motiu."], ["doncs", "CP", "«Pois» i «pues» poden indicar causa, però «doncs» no: només introdueix la conseqüència."]]}, 
+  {"ex": "El mal als genolls és la causa de no ballar.", "o": [["perquè"], ["però", "S", "No hi ha contrast: el mal als genolls és el motiu."], ["doncs", "P", "«Pois» pot indicar causa, però «doncs» no: només introdueix la conseqüència."]]}, 
   {"ex": "Compara dos gustos diferents: la salsa i el tango.", "o": [["en canvi"], ["també", "S", "«També» diu que passa el mateix, i aquí els gustos són diferents."], ["a més", "S", "Aquí no s'afegeix res: es comparen dos gustos diferents."]]}, 
   {"ex": "La festa té una conseqüència: cal practicar.", "o": [["per això"], ["perquè", "S", "És al revés: la festa és la causa i practicar, la conseqüència."], ["sinó", "P", "«Sinó» és el «mas sim» que corregeix una negació. Aquí no es corregeix res."]]}]},
  {id:"pis", nom:"El pis nou", niv:2, img:"ta",
   t:"Fa un mes que vaig canviar de pis. M'agrada molt _ té molta llum, _ té un problema: és un quart sense ascensor. _ no puc pujar gaire pes, compro poc cada dia. El lloguer no és car, _ força barat. _, els veïns són molt amables: el primer dia em van portar una coca. La meva germana viu al centre i sempre sent soroll; jo, _, dormo molt bé. _ el pis és petit, hi caben quatre convidats. _, quan vulguis venir, ja saps on tens un llit.",
   b:[
-  {ex:"La llum és la causa que li agradi.", o:[["perquè"],["doncs","CP","«Pois» i «pues» poden indicar causa, però «doncs» no: només introdueix la conseqüència."],["per tant","S","La llum és la causa, no la conseqüència."]]},
+  {ex:"La llum és la causa que li agradi.", o:[["perquè"],["doncs","P","«Pois» pot indicar causa, però «doncs» no: només introdueix la conseqüència."],["per tant","S","La llum és la causa, no la conseqüència."]]},
   {ex:"Després d'una cosa bona en ve una de dolenta: contrast.", o:[["però"],["sinó","P","En portuguès totes dues són «mas». «Sinó» només corregeix una negació, i aquí no n'hi ha cap."],["per això","S","El problema no és conseqüència de tenir llum."]]},
-  {ex:"Primer la causa i després el resultat: «com que» va al davant.", o:[["Com que"],["Com","CP","«Como» és portuguès i castellà. En català, la causa necessita el «que»: com que."],["Doncs","CP","«Doncs» introdueix la conseqüència, i aquí comença la causa."]]},
+  {ex:"Primer la causa i després el resultat: «com que» va al davant.", o:[["Com que"],["Com","P","«Como» és portuguès. En català, la causa necessita el «que»: com que."],["Doncs","P","«Pois» pot indicar causa, però «doncs» introdueix la conseqüència, i aquí comença la causa."]]},
   {ex:"Nega una cosa i en posa una altra al seu lloc: no és car, sinó barat.", o:[["sinó"],["però","P","En portuguès totes dues són «mas». Quan corregeixes una negació, en català és «sinó»."],["si no","N","Separat és una condició: «si no vens, m'enfado». Aquí va junt i amb accent."]]},
   {ex:"Afegeix una altra cosa bona del pis.", o:[["A més"],["Per tant","S","Els veïns no són amables perquè el pis sigui barat."],["En canvi","S","No hi ha contrast: són dues coses bones."]]},
   {ex:"Ella sent soroll i jo no: dues situacions oposades.", o:[["en canvi"],["també","S","«També» diu que passa el mateix, i aquí passa el contrari."],["a més","S","Aquí no s'afegeix res: es comparen dues situacions oposades."]]},
@@ -156,11 +156,11 @@ const TEXTOS = [
   t:"Cada cop hi ha més gent que treballa des de casa. És una bona idea? _, s'estalvia temps, _ no cal desplaçar-se. _, es gasta menys en benzina. _ aquests avantatges, hi ha persones que s'hi senten soles. No els falta feina, _ companyia. _ no hi ha un horari clar, és fàcil acabar treballant a la nit. _, hi ha qui prefereix anar a l'oficina un o dos dies per setmana. _, treballar des de casa pot anar molt bé, però no és per a tothom.",
   b:[
   {ex:"Obre la llista d'avantatges.", o:[["En primer lloc"],["Finalment","S","«Finalment» tanca una llista, i aquí tot just comença."],["En canvi","S","Encara no hi ha res amb què contrastar."]]},
-  {ex:"No desplaçar-se és la causa d'estalviar temps.", o:[["ja que"],["doncs","CP","«Pois» i «pues» poden indicar causa, però «doncs» no. Aquí van bé «ja que» o «perquè»."],["per tant","S","No desplaçar-se és la causa, no la conseqüència."]]},
+  {ex:"No desplaçar-se és la causa d'estalviar temps.", o:[["ja que"],["doncs","P","«Pois» pot indicar causa, però «doncs» no. Aquí van bé «ja que» o «perquè»."],["per tant","S","No desplaçar-se és la causa, no la conseqüència."]]},
   {ex:"Suma un segon avantatge.", o:[["A més"],["Tanmateix","S","«Tanmateix» marca contrast, i això és un altre avantatge."],["Sinó","P","«Sinó» és el «mas sim» que corregeix una negació. Aquí no es corregeix res."]]},
   {ex:"Davant d'un nom («aquests avantatges») hi va «malgrat».", o:[["Malgrat"],["Tot i que","N","«Tot i que» va davant d'un verb conjugat: «tot i que hi ha avantatges». Davant d'un nom, «malgrat» o «tot i»."],["Gràcies a","S","Els avantatges no són el motiu que se sentin soles."]]},
   {ex:"No això, sinó allò: corregeix la negació.", o:[["sinó"],["però","P","En portuguès totes dues són «mas». Quan corregeixes una negació, en català és «sinó»."],["sinó que","N","«Sinó que» va davant d'un verb conjugat. «Companyia» és un nom."]]},
-  {ex:"La causa va al davant i el resultat, darrere.", o:[["Com que"],["Com","CP","«Como» és portuguès i castellà. En català, la causa necessita el «que»: com que."],["A causa de","N","«A causa de» va davant d'un nom: «a causa de l'horari». Aquí hi ha un verb."]]},
+  {ex:"La causa va al davant i el resultat, darrere.", o:[["Com que"],["Com","P","«Como» és portuguès. En català, la causa necessita el «que»: com que."],["A causa de","N","«A causa de» va davant d'un nom: «a causa de l'horari». Aquí hi ha un verb."]]},
   {ex:"És el resultat de tot el que s'ha dit abans.", o:[["Per això"],["Perquè","S","«Perquè» donaria la causa, i anar a l'oficina n'és la conseqüència."],["Tot i que","S","No hi ha contrast: és la conseqüència."]]},
   {ex:"Tanca el text recollint les idees.", o:[["En resum"],["En primer lloc","S","Això obre una llista, i el text ja s'acaba."],["Per exemple","S","No és cap exemple: és la conclusió."]]}]},
  {"id": "botiga", "nom": "La botiga del poble", "niv": 3, "img": "to", "t": "Comprar per internet és còmode. _, pots fer-ho a qualsevol hora; de l'altra, t'ho porten a casa. _, les botigues de barri tenen avantatges que una pantalla no té. Hi pots tocar el producte i, _, demanar consell. Els diners es queden al poble, _ tothom hi surt guanyant. _ tenir preus una mica més alts, molts botiguers conserven clients fidels. No es tracta de deixar internet, _ de trobar un equilibri. Si les botigues tanquen, els carrers es queden buits; _, és un problema de tots. _, cada compra és una petita decisió sobre el poble que volem.", "b": [
@@ -195,7 +195,7 @@ const FRASES = [
  {img:"f7",a:"Feia molt vent.",b:"Vam anar a la platja.",c:"malgrat",m:"Vam anar a la platja malgrat el vent.",
   ok:["Malgrat el vent, vam anar a la platja.",...["malgrat que feia molt vent","malgrat que fes molt vent","malgrat el fort vent","malgrat el vent que feia","malgrat fer molt vent"].flatMap(x => [`vam anar a la platja ${x}`,`${x} vam anar a la platja`])],
   t:[["vam anar","a la platja","malgrat","el vent"],["malgrat","el vent","vam anar","a la platja"]],
-  r:[[/malgrat (feia|fa)\b/,"N","«Malgrat» sol va davant d'un nom: malgrat el vent."],[/malgrat (del|de)\b/,"CP","«Apesar de» i «a pesar de» porten «de». «Malgrat» no: malgrat el vent."],[/malgrat (molt )?vent/,"N","Hi falta l'article: el vent."],[/malgrat (que )?vam/,"S","Ho has dit al revés: el vent és l'obstacle."]],n:"El verb desapareix: «feia molt vent» es converteix en un nom, «el vent»."},
+  r:[[/malgrat (feia|fa)\b/,"N","«Malgrat» sol va davant d'un nom: malgrat el vent."],[/malgrat (del|de)\b/,"P","«Apesar de» porta «de». «Malgrat» no: malgrat el vent."],[/malgrat (molt )?vent/,"N","Hi falta l'article: el vent."],[/malgrat (que )?vam/,"S","Ho has dit al revés: el vent és l'obstacle."]],n:"El verb desapareix: «feia molt vent» es converteix en un nom, «el vent»."},
  {img:"f8",a:"El tren va arribar tard.",b:"Hi havia una avaria.",c:"a causa de",m:"El tren va arribar tard a causa d'una avaria.",ok:["A causa d'una avaria, el tren va arribar tard.","El tren va arribar tard a causa de l'avaria.","A causa de l'avaria, el tren va arribar tard."],
   t:[["el tren","va arribar","tard","a causa","d'una avaria"],["a causa","d'una avaria","el tren","va arribar","tard"]],
   r:[[/a causa de una/,"N","Davant de vocal, «de» s'apostrofa: d'una."],[/a causa (de|que|de que) hi havia/,"N","«A causa de» va davant d'un nom: treu «hi havia»."]],n:"El verb «hi havia» desapareix, i «de» s'apostrofa: d'una."},
@@ -208,9 +208,9 @@ const FRASES = [
   r:[[/a més (a més )?de/,"N","«A més de» va davant d'un nom o d'un infinitiu. Aquí, «a més» sol."]],n:"«A més» va entre comes."}];
 /* Errors que poden sortir a qualsevol frase */
 const FORMES = [
- [/\bporque\b/,"CP","«Porque» és portuguès i castellà. En català, «perquè»."],[/\b(por isso|portanto|por tanto que)\b/,"P","«Portanto» és portuguès. En català, «per tant»."],[/\bpor (lo )?tanto\b/,"C","«Por tanto» és castellà. En català, «per tant»."],
- [/\bmas\b/,"P","«Mas» és portuguès. En català, «però» o «sinó», segons la frase."],[/^como\b/,"CP","«Como» és portuguès i castellà. En català, «com que»."],[/^com (?!que\b)/,"CP","«Como» ha fet de les seves. En català, la causa necessita el «que»: com que."],
- [/\b(embora|apesar)\b/,"P","Això és portuguès. Fes servir el connector que tens a dalt."],[/\b(aunque|a pesar)\b/,"C","Ve del castellà. Fes servir el connector que tens a dalt."],[/\b(además|ademas)\b/,"C","«Además» és castellà. En català, «a més»."],[/\bdoncs\b/,"CP","«Doncs» introdueix la conseqüència, mai la causa. Fes servir el connector que tens a dalt."]];
+ [/\bporque\b/,"P","«Porque» és portuguès. En català, «perquè»."],[/\b(por isso|portanto|por tanto que)\b/,"P","«Portanto» és portuguès. En català, «per tant»."],[/\bpor (lo )?tanto\b/,"N","En català es diu «per tant»."],
+ [/\bmas\b/,"P","«Mas» és portuguès. En català, «però» o «sinó», segons la frase."],[/^como\b/,"P","«Como» és portuguès. En català, «com que»."],[/^com (?!que\b)/,"P","«Como» ha fet de les seves. En català, la causa necessita el «que»: com que."],
+ [/\b(embora|apesar)\b/,"P","Això és portuguès. Fes servir el connector que tens a dalt."],[/\baunque\b/,"N","Aquesta paraula no és catalana. Fes servir el connector que tens a dalt."],[/\b(además|ademas)\b/,"N","En català es diu «a més»."],[/\bdoncs\b/,"P","«Pois» pot indicar causa, però «doncs» no: introdueix la conseqüència. Fes servir el connector que tens a dalt."]];
 const CARTA = {sal:"Estimada Clara,", com:"Una abraçada ben forta,<br>Laura", p:[
  {t:"Com estàs? Fa dies que no sé res de tu, i *per això* t'escric. Tinc una novetat: he canviat de feina!",h:"Aquest paràgraf saluda i anuncia la novetat.",k:"«Com estàs?» saluda. «Una novetat» obre el tema de tota la carta."},
  {t:"*En primer lloc*, et diré per què. A la botiga estava bé, però plegava molt tard i no veia mai ningú.",h:"«Et diré per què»: per què, de què? Primer cal saber quina és la novetat.",k:"«En primer lloc» comença l'explicació de la novetat."},
@@ -228,13 +228,13 @@ const mix = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const pla = s => s.normalize("NFD").replace(/[\u0300\u0301\u0302\u0308]/g,"").normalize("NFC");
 let fets = {}; try { fets = JSON.parse(localStorage.getItem("connectors") || "{}") } catch (e) {}
 const desa = (k, v) => { fets[k] = v; try { localStorage.setItem("connectors", JSON.stringify(fets)) } catch (e) {} };
-const TAG = {P:"Ve del portuguès",C:"Ve del castellà",CP:"Castellà i portuguès",N:"Norma del català",S:"Sentit del connector"};
+const TAG = {P:"Ve del portuguès",N:"Norma del català",S:"Sentit del connector"};
 const tag = t => `<span class="tag ${t}">${TAG[t]}</span>`;
 const pic = k => `<span class="pic"><img src="${IMG[k]}" alt=""></span>`;
 const majus = s => s[0].toUpperCase() + s.slice(1);
 /* La frase d'exemple d'un connector, amb el connector subratllat */
 const exemple = ([ca, , , ex]) => { const p = ca.split("… "); let q = 0; return ex.replace(/_/g, (_, o) => `<u>${o === 0 || ex[o-2] === "?" ? majus(p[q++]) : p[q++]}</u>`) };
-const nouErr = () => ({P:0,C:0,CP:0,N:0,S:0});
+const nouErr = () => ({P:0,N:0,S:0});
 const pinta = h => { app.innerHTML = h; scrollTo(0,0) };
 const barra = (t, i, n) => `<div class="nav"><button class="back">‹ Enrere</button><button class="so"></button><button class="teo" hidden>Teoria</button><button class="menu">☰ Menú</button></div><div class="bar"><h2>${t}</h2>${n ? `<span class="cnt">${i+1} de ${n}</span>` : ""}</div>${n ? `<div class="prog"><i style="width:${i/n*100}%"></i></div>` : ""}`;
 /* Tornar enrere: botó de la pantalla i també el del mòbil o el navegador */
@@ -285,7 +285,7 @@ function resultats(titol, gran, sub, files, err, nota, rep, torna) {
   so("fi"); const d = new Date().toLocaleDateString("ca-ES", {day:"numeric", month:"long", year:"numeric"});
   pinta(barra("Resultats") + `<div class="res"><h2>${titol}</h2><div class="mut">${d}</div><p class="big">${gran}</p><div>${sub}</div>
     <table>${files.map(f => `<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join("")}</table>
-    ${err ? `<p style="margin:14px 0 0"><b>D'on venen els errors</b></p><table>${["P","C","CP","N","S"].map(k => `<tr><td class="${k}">${TAG[k]}</td><td>${err[k]}</td></tr>`).join("")}</table>` : ""}
+    ${err ? `<p style="margin:14px 0 0"><b>D'on venen els errors</b></p><table>${["P","N","S"].map(k => `<tr><td class="${k}">${TAG[k]}</td><td>${err[k]}</td></tr>`).join("")}</table>` : ""}
     ${nota ? `<p>${nota}</p>` : ""}</div>
     <p class="mut">Fes una captura d'aquesta pantalla i lliura-la al Classroom.<br><span class="pt">Tire um print desta tela e entregue no Classroom.</span></p>
     <button class="btn" id="re">Torna-hi</button><button class="btn alt" id="to">Torna al menú del joc</button>`);
@@ -349,9 +349,9 @@ function families(ti) {
     pinta((segona ? barra("Repàs", i-n, cua.length-n) : barra(T.nom, i, n)) + `<p class="con">${ca}</p><div class="cal">${K.map(k => `<button><b>${CALAIXOS[k][0]}</b><small>${CALAIXOS[k][1]}</small>${dins[k] ? `<span class="dins">${dins[k].join(" · ")}</span>` : ""}</button>`).join("")}</div><div id="av" aria-live="polite"></div>`);
     enrere(triaFam); const B = $$(".cal button");
     B.forEach((b,j) => b.onclick = () => { B.forEach(x => x.disabled = true); const ok = K[j] === fam; so(ok ? "ok" : "ko"); B[K.indexOf(fam)].classList.add("ok");
-      const tg = ca === "doncs" && K[j] === "causa" ? "CP" : "S";
+      const tg = ca === "doncs" && K[j] === "causa" ? "P" : "S";
       if (ok) { segona ? recup++ : be1++; (dins[fam] = dins[fam] || []).push(ca) } else { b.classList.add("ko"); if (!segona) { rep.push(cua[i]); err[tg]++ } }
-      $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}"><p><b>${ok ? "Molt bé!" : `És de la família «${CALAIXOS[fam][0]}».`}</b>${ok ? "" : ` ${tg === "CP" ? "«Pois» i «pues» poden indicar causa; «doncs», no." : ""} ${tag(tg)}`}</p><p>${exemple(cua[i])}</p><p class="pt" lang="pt-BR">${pt}</p></div><button class="btn">Següent</button>`;
+      $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}"><p><b>${ok ? "Molt bé!" : `És de la família «${CALAIXOS[fam][0]}».`}</b>${ok ? "" : ` ${tg === "P" ? "«Pois» pot indicar causa; «doncs», no." : ""} ${tag(tg)}`}</p><p>${exemple(cua[i])}</p><p class="pt" lang="pt-BR">${pt}</p></div><button class="btn">Següent</button>`;
       $("#av .btn").onclick = seg; mostra($("#av .btn")) }) };
   const seg = () => { i++; if (i < cua.length) return pas();
     if (!segona && rep.length) { segona = true; cua.push(...mix(rep)); return pas() }
@@ -396,8 +396,8 @@ function unaFrase() {
       const diu = (c, m) => { $("#av").innerHTML = `<div class="box ${c}"><p>${m}</p></div>`; mostra($("#av")); inp.focus({preventScroll:true}) };
       if (bones.includes(v)) { errors ? segon++ : prim++; if (accent) acc++; so("ok"); return sol(q, errors ? "Ara sí!" : "Molt bé!", v) }
       if (bones.some(b => pla(b) === pla(v))) { if (accent) { errors ? segon++ : prim++; acc++; so("ok"); return sol(q, "La sabies, només ballava un accent.", v) }
-        accent = true; const c = /\b(sino|pero)\b/.test(v); err[c ? "C" : "N"]++; so("mig");
-        return diu("", `<b>Gairebé!</b> La frase és bona. Mira els accents. ${c ? "«Sino» i «pero», sense accent, són castellà. " + tag("C") : ""}`) }
+        accent = true; err.N++; so("mig");
+        return diu("", `<b>Gairebé!</b> La frase és bona. Mira els accents. ${tag("N")}`) }
       errors++; so("ko");
       const x = [...q.r, ...FORMES].find(x => x[0].test(v)), falta = !pla(v).includes(pla(q.c).replace(/ de$/, ""));
       const [tg, m] = x ? [x[1], x[2]] : falta ? ["S", `Hi falta el connector: «${q.c}».`] : ["N", "El connector hi és, però la frase encara no quadra. Copia bé les paraules i mira l'ordre."];
