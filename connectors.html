@@ -385,9 +385,9 @@ function obreText(ti) {
 /* La puntuació i les majúscules no compten; «vàrem» i «haig de» valen igual que «vam» i «he de» */
 const net = s => s.toLowerCase().normalize("NFC").replace(/[’‘´`]/g, "'").replace(/[.,;:!?…"«»]/g, " ").replace(/\s*'\s*/g, "'").replace(/\s+/g, " ").trim().replace(/\bvàrem\b/g, "vam").replace(/\bhaig de\b/g, "he de");
 function unaFrase() {
-  novaPartida(); const n = FRASES.length, err = nouErr(), rep = []; let i = 0, prim = 0, segon = 0, troc = 0, acc = 0;
+  novaPartida(); const Q = mix(FRASES), n = Q.length, err = nouErr(), rep = []; let i = 0, prim = 0, segon = 0, troc = 0, acc = 0;
   const cap = q => barra("Una sola frase", i, n) + `<div class="ill pet">${pic(q.img)}</div><p class="dues">${q.a}<br>${q.b}</p><span class="xip">${q.c}</span>`;
-  const pas = () => { const q = FRASES[i], bones = [q.m, ...q.ok].map(net); let errors = 0, accent = false;
+  const pas = () => { const q = Q[i], bones = [q.m, ...q.ok].map(net); let errors = 0, accent = false;
     pinta(cap(q) + `<form><textarea class="inp" rows="2" aria-label="Escriu una sola frase" placeholder="Escriu una sola frase…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></textarea>${TECLES}<div id="av" aria-live="polite"></div><button class="btn">Comprova</button><button type="button" class="btn alt" id="ns">Dona'm la frase a trossos</button></form>`);
     enrere(intro3, true); const inp = $(".inp"); tecles(inp);
     inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("form").requestSubmit() } };
