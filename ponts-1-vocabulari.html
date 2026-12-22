@@ -43,12 +43,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-
 .veu,.fb{display:none}.veu{min-height:44px;border:1px dashed var(--ochre);border-radius:10px;background:var(--soft);padding:4px 14px;font-weight:700;color:var(--brown);margin-bottom:4px}
 .amagat li:not(.vist) .veu,.amagat li:not(.vist) .fb{display:block}.amagat li:not(.vist) :is(.fca,.ff,.fvol){display:none}
 .def{margin:4px 0 0;font-style:italic}.mida{text-align:center;margin:10px 0}.mida b{font-size:1.4rem;letter-spacing:.05em}.abs .pic{max-width:125px}.lit .pic{max-width:220px;margin-top:12px}.frase i{display:inline-block;width:3.2em;border-bottom:3px solid var(--ochre)}.frase.pt{color:var(--p)}#av{scroll-margin-top:10px}.buit{font:700 1.3rem/1.35 Georgia,serif;color:var(--brown);margin:8px 0;text-wrap:balance}.buit u{text-decoration-color:var(--ok);text-decoration-thickness:3px;text-underline-offset:4px;color:var(--ok)}.buit i,.frase i{display:inline-block;width:3.2em;border-bottom:3px solid var(--ochre)}
+.va{border-left:5px solid var(--ochre);background:var(--soft);border-radius:0 14px 14px 0;padding:12px 16px;margin:8px 0 18px;font:700 1.2rem/1.35 Georgia,serif}.va .pt,.avis .pt{display:block}.va .pt{font:italic 400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin-top:4px}.avis .pt{font-size:.95rem}
 .passos{padding-left:1.3em;margin:10px 0}.passos li{margin:0 0 12px}.passos li::marker{font-weight:700;color:var(--ochre)}.passos .pt{display:block;font-size:.95rem}
 .inp{width:100%;font-size:1.4rem;text-align:center;border:2px solid var(--brown);border-radius:12px;background:var(--panel);padding:10px;margin-top:8px}
 .klab{margin:8px 0 4px;text-align:center}.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.keys button{min-width:0;height:42px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:0;font-size:1.1rem}
 .box{border-radius:12px;padding:10px 14px;margin-top:12px;background:var(--soft)}.box.ok{background:var(--oks)}.box.bad{background:var(--bads)}
 .box p{margin:4px 0}
-.tag{display:inline-block;font-size:.78rem;font-weight:700;border:1.5px solid currentColor;border-radius:99px;padding:1px 9px}
 .P{color:var(--p)}.N{color:var(--n)}
 .slots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:12px 0}
 .slots span{min-width:28px;height:40px;border-bottom:3px solid var(--brown);font:700 1.5rem/38px Georgia,serif;text-align:center}
@@ -468,7 +468,6 @@ const ptDe = k => PROVISIONAL[k] || PARAULES.find(w => w.img === k).pt;
 const pic = k => IMG[k] ? `<span class="pic"><img src="${IMG[k]}" alt=""></span>` : `<span class="pic prov">dibuix pendent<i>${ptDe(k)}</i></span>`;
 /* El buit (o la paraula) i el signe que el segueix, sense separar-se */
 const buit = ca => [/(\S*)_(\S*)/, (_, a, b) => `<span class="junt">${a}${ca ? `<u>${ca}</u>` : "<i></i>"}${b}</span>`];
-const tag = t => `<span class="tag ${t}">${TAG[t]}</span>`;
 /* Treu només accents i dièresi: la ç, la ã i la ñ compten com a lletres diferents */
 const pla = s => s.normalize("NFD").replace(/[\u0300\u0301\u0302\u0308]/g,"").normalize("NFC");
 let fets = {}; try { fets = JSON.parse(localStorage.getItem("ponts1") || "{}") } catch (e) {}
@@ -516,7 +515,8 @@ const so = k => { if (mut) return;
 const botoSo = () => { const b = $(".so"), p = () => { b.textContent = mut ? "🔇" : "🔊"; b.setAttribute("aria-label", mut ? "Activa el so" : "Silencia el so") }; p();
   b.onclick = () => { mut = !mut; desa("mut", mut); p(); so("ok") } };
 /* Explicació abans de cada joc */
-const intro = (t, passos, seg) => { pinta(barra(t) + `<p><b>Com es juga</b> · <span class="pt">Como se joga</span></p><ol class="passos">${passos.map(p => `<li>${p[0]}<span class="pt" lang="pt-BR">${p[1]}</span></li>`).join("")}</ol><button class="btn">Comencem</button>`);
+const bi = (c, t) => t ? `<div class="${c}">${t[0]}<span class="pt" lang="pt-BR">${t[1]}</span></div>` : "";
+const intro = (t, de, passos, avis, seg) => { pinta(barra(t) + bi("va", de) + `<p><b>Com es juga</b> · <span class="pt">Como se joga</span></p><ol class="passos">${passos.map(p => `<li>${p[0]}<span class="pt" lang="pt-BR">${p[1]}</span></li>`).join("")}</ol>${bi("box avis", avis)}<button class="btn">Comencem</button>`);
   enrere(); $(".btn").onclick = seg };
 const mostra = e => e.scrollIntoView({block:"nearest"});
 
@@ -534,24 +534,23 @@ function inici() {
   $$(".go").forEach(b => b.onclick = () => [intro1, intro2, intro3, intro4, vocabulari][b.dataset.j-1]());
 }
 
-const intro1 = () => intro("Creua el pont", [
+const intro1 = () => intro("Creua el pont", ["Es tracta d'escriure en català una paraula que ja coneixes en portuguès.","Trata-se de escrever em catalão uma palavra que você já conhece em português."], [
   ["Mira el dibuix, o llegeix la frase amb el buit, i fixa't en la paraula portuguesa.", "Olhe o desenho, ou leia a frase com a lacuna, e repare na palavra em português."],
   ["Escriu la paraula en català. Si només falla un accent, tens una segona oportunitat.", "Escreva a palavra em catalão. Se errar só o acento, você tem uma segunda chance."],
   ["Si no surt, compon-la amb les lletres. Compte: n'hi ha que no hi van, i et direm per què.", "Se não sair, monte a palavra com as letras. Cuidado: algumas não servem, e vamos explicar por quê."],
-  ["Les que et costin més tornaran a sortir al final.", "As mais difíceis voltam a aparecer no final."],
-  ["Als nivells 1, 2 i 3, si dubtes, toca «Teoria»: les regles surten al costat o a sota de l'exercici, i les pots amagar quan vulguis.", "Nos níveis 1, 2 e 3, na dúvida, toque em «Teoria»: as regras aparecem ao lado ou embaixo do exercício, e você pode escondê-las quando quiser."]], triaNivell);
-const intro2 = () => intro("Parelles", [
+  ["Les que et costin més tornaran a sortir al final.", "As mais difíceis voltam a aparecer no final."]], ["Als nivells 1, 2 i 3, en qualsevol moment del joc pots clicar a «Teoria» i t'apareixerà una explicació al costat.","Nos níveis 1, 2 e 3, a qualquer momento do jogo, você pode clicar em «Teoria» e uma explicação aparecerá ao lado."], triaNivell);
+const intro2 = () => intro("Parelles", ["Es tracta de relacionar cada dibuix amb la seva paraula catalana.","Trata-se de ligar cada desenho à palavra em catalão."], [
   ["Uneix cada dibuix amb la seva paraula catalana. N'hi ha sis per partida.", "Junte cada desenho com a palavra em catalão. São seis por partida."],
   ["«A la vista»: toca un dibuix i després la seva paraula.", "«A la vista»: toque num desenho e depois na palavra."],
-  ["«De memòria»: les cartes estan tapades. Gira-les de dues en dues i recorda on són.", "«De memòria»: as cartas estão viradas para baixo. Vire duas de cada vez e lembre onde estão."]], triaParelles);
-const intro3 = () => intro("Quina imatge és?", [
-  ["Llegeix la frase i tria el dibuix que hi correspon. Compte: són falsos amics, paraules que s'assemblen al portuguès però volen dir una altra cosa.", "Leia a frase e escolha o desenho certo. Cuidado: são falsos amigos, palavras parecidas com o português que querem dizer outra coisa."],
-  ["Després, tria com es diu en català l'altre dibuix.", "Depois, escolha como se diz em catalão o outro desenho."]], amics);
+  ["«De memòria»: les cartes estan tapades. Gira-les de dues en dues i recorda on són.", "«De memòria»: as cartas estão viradas para baixo. Vire duas de cada vez e lembre onde estão."]], null, triaParelles);
+const intro3 = () => intro("Quina imatge és?", ["Es tracta de no caure en els falsos amics: paraules que s'assemblen al portuguès però volen dir una altra cosa.","Trata-se de não cair nos falsos amigos: palavras parecidas com o português que querem dizer outra coisa."], [
+  ["Llegeix la frase i tria el dibuix que hi correspon.", "Leia a frase e escolha o desenho certo."],
+  ["Després, tria com es diu en català l'altre dibuix.", "Depois, escolha como se diz em catalão o outro desenho."]], null, amics);
 
-const intro4 = () => intro("Frases fetes", [
+const intro4 = () => intro("Frases fetes", ["Es tracta de descobrir com es diuen en català algunes expressions del Brasil.","Trata-se de descobrir como se dizem em catalão algumas expressões do Brasil."], [
   ["Llegeix la frase brasilera i tria com es diu en català. Traduir paraula per paraula no sempre funciona.", "Leia a expressão brasileira e escolha como se diz em catalão. Traduzir palavra por palavra nem sempre funciona."],
   ["Mira el dibuix: mostra què diu la frase al peu de la lletra. A sota hi ha què vol dir de debò.", "Olhe o desenho: ele mostra o que a frase diz ao pé da letra. Embaixo está o que ela quer dizer de verdade."],
-  ["Quan les hagis vist totes, completa cada situació amb la frase que hi encaixa.", "Depois de ver todas, complete cada situação com a frase certa."]], frases);
+  ["Quan les hagis vist totes, completa cada situació amb la frase que hi encaixa.", "Depois de ver todas, complete cada situação com a frase certa."]], null, frases);
 
 /* ---------- 1. Creua el pont ---------- */
 const TECLES = `<p class="klab mut">Tecles amb accents i lletres del català</p><div class="keys">${["à","è","é","í","ï","ò","ó","ú","ü","ç","l·l"].map(c => `<button type="button">${c}</button>`).join("")}</div>`;
@@ -607,7 +606,7 @@ function pont(ni, ti) {
       else if (w.ca.includes("l·l") && gem(v) === gem(w.ca)) { tg = "N"; m = "Hi va la ela geminada: l·l." }
       else { const x = w.x.find(x => v.includes(x[0]) && !w.ca.includes(x[0])); tg = x ? x[1] : "N"; m = x ? x[2] : "Encara no és això." ; if (x) vist.add(x[0]) }
       E(tg); so("ko");
-      lletres(w, `<p><b>${v.length > 1 && v[0] === w.ca[0] ? "T'hi has acostat." : "Encara no."}</b> ${m} ${tag(tg)}</p><p>Prova-ho amb les lletres.</p>`, E, vist);
+      lletres(w, `<p><b>${v.length > 1 && v[0] === w.ca[0] ? "T'hi has acostat." : "Encara no."}</b> ${m}</p><p>Prova-ho amb les lletres.</p>`, E, vist);
     };
   }
 
@@ -629,7 +628,7 @@ function pont(ni, ti) {
       so("ko"); errors++; b.classList.remove("sh"); void b.offsetWidth; b.classList.add("sh");
       const x = w.x.find(x => x[0] === c), falta = bones.slice(pos).includes(c);
       if (x && !falta) { if (!vist.has(c)) { vist.add(c); E(x[1]) } b.classList.add("out"); b.disabled = true;
-        $("#av").innerHTML = `<div class="box bad"><p>${x[2]} ${tag(x[1])}</p></div>` }
+        $("#av").innerHTML = `<div class="box bad"><p>${x[2]}</p></div>` }
       else $("#av").innerHTML = `<div class="box"><p>La <b>${c}</b> hi va, però més endavant.</p></div>`;
       mostra($("#av")) });
     $("#pi").onclick = () => { if (pos >= bones.length) return; pistes++; posa(B.find(b => !b.disabled && b.textContent === bones[pos])) };
@@ -684,7 +683,7 @@ function sensePont(ni, ti) {
       if (hi(w.sin)) { so("mig"); return diu("ok", `<b>«${hi(w.sin)}» també és correcte!</b> Però aquí en busquem una altra: ${mida(w)}.`) }
       errors++; so("ko"); const p = hi(w.pt), tg = p ? "P" : "N"; E(tg);
       if (errors >= 3) return surt();
-      diu("bad", tg === "N" ? "Encara no és aquesta. Torna a llegir la definició o demana una lletra." : `«${p}» és la forma portuguesa. ${tag(tg)}`);
+      diu("bad", tg === "N" ? "Encara no és aquesta. Torna a llegir la definició o demana una lletra." : `«${p}» és la forma portuguesa.`);
     };
   }
   function fi(w, cr) {
@@ -745,7 +744,7 @@ function amics() {
     const C = $$(".cell");
     C.forEach((b,j) => b.onclick = () => { C.forEach(x => x.disabled = true); const be = O[j] === q.bona; so(be ? "ok" : "ko");
       C[O.indexOf(q.bona)].classList.add("ok"); if (be) im++; else { b.classList.add("ko"); err.P++; cauen.push(q.p) }
-      $("#av").innerHTML = `<div class="box ${be ? "ok" : "bad"}"><p><b>${be ? "No t'ha enganyat!" : "Fals amic!"}</b> ${q.ex}</p>${be ? "" : tag("P")}</div><button class="btn">I l'altra, com es diu?</button>`;
+      $("#av").innerHTML = `<div class="box ${be ? "ok" : "bad"}"><p><b>${be ? "No t'ha enganyat!" : "Fals amic!"}</b> ${q.ex}</p></div><button class="btn">I l'altra, com es diu?</button>`;
       $("#av .btn").onclick = pas2; mostra($("#av .btn")) }) };
   const pas2 = () => { const q = Q[i], O = mix([[q.nom], ...q.op]);
     pinta(barra("I l'altra, com es diu?", i, n) + `<div class="q">${pic(q.trampa)}</div>${O.map(o => `<button class="op">${o[0]}</button>`).join("")}<div id="av" aria-live="polite"></div>`);
@@ -753,7 +752,7 @@ function amics() {
     const B = $$(".op");
     B.forEach((b,j) => b.onclick = () => { B.forEach(x => x.disabled = true); const o = O[j], be = !o[1]; so(be ? "ok" : "ko");
       B[O.findIndex(x => !x[1])].classList.add("ok"); if (be) no++; else { b.classList.add("ko"); err[o[1]]++ }
-      $("#av").innerHTML = `<div class="box ${be ? "ok" : "bad"}"><p>${be ? `<b>Molt bé!</b> Ja en tens dues: ${q.p} i ${q.nom}.` : `${o[2]} En català: <b>${q.nom}</b>. ${tag(o[1])}`}</p></div><button class="btn">${i+1 < n ? "Següent" : "Resultats"}</button>`;
+      $("#av").innerHTML = `<div class="box ${be ? "ok" : "bad"}"><p>${be ? `<b>Molt bé!</b> Ja en tens dues: ${q.p} i ${q.nom}.` : `${o[2]} En català: <b>${q.nom}</b>.`}</p></div><button class="btn">${i+1 < n ? "Següent" : "Resultats"}</button>`;
       $("#av .btn").onclick = () => { i++; i < n ? pas1() : fi() }; mostra($("#av .btn")) }) };
   const fi = () => { desa("amics", `${im+no} de ${n*2}`);
     resultats("Quina imatge és? · Falsos amics", `${im+no} de ${n*2}`, "encerts", [["Imatge ben triada", `${im} de ${n}`], ["Nom de l'altra", `${no} de ${n}`]], err, cauen.length ? `T'han enganyat: <b>${cauen.join(", ")}</b>` : "Cap fals amic no t'ha enganyat.", amics, inici) };
@@ -768,7 +767,7 @@ function frases() {
     pinta(barra("Frases fetes · 1a part", i, n) + `${q.sol ? `<p class="mut" style="margin:0;text-align:center">No hem trobat cap frase brasilera equivalent. Vol dir:<br><span class="pt" lang="pt-BR">Não achamos uma frase brasileira equivalente. Quer dizer:</span></p>` : ""}<p class="frase pt" lang="pt-BR">${q.pt}</p>${O.map(o => `<button class="op">${o[0]}</button>`).join("")}<div id="av" aria-live="polite"></div>`);
     enrere(intro4);
     tria(O, o => !o[1], (ok, o) => { if (ok) a++; else { err[o[1]]++; rep.add(q.ca) }
-      $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}"><p>${ok ? "<b>Molt bé!</b>" : `${o[2]} ${tag(o[1])}`}</p></div>${IMG[q.img] ? `<div class="q lit">${pic(q.img)}</div>` : ""}<div class="regla"><b>${q.ca}</b><br>${q.vol}${q.nota ? `<br><span class="mut">${q.nota}</span>` : ""}</div><button class="btn">${i+1 < n ? "Següent" : "Segona part: quan es diu?"}</button>`;
+      $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}"><p>${ok ? "<b>Molt bé!</b>" : `${o[2]}`}</p></div>${IMG[q.img] ? `<div class="q lit">${pic(q.img)}</div>` : ""}<div class="regla"><b>${q.ca}</b><br>${q.vol}${q.nota ? `<br><span class="mut">${q.nota}</span>` : ""}</div><button class="btn">${i+1 < n ? "Següent" : "Segona part: quan es diu?"}</button>`;
       $("#av .btn").onclick = () => { if (++i < n) pas1(); else { i = 0; pas2() } }; $("#av").scrollIntoView({block:"start", behavior:"smooth"}) }) };
   const pas2 = () => { const q = R[i], O = mix([q.be, ...q.no]);
     pinta(barra("Frases fetes · 2a part", i, n) + `<p class="frase">${q.sit.replace(...buit())}</p>${O.map(o => `<button class="op">${o}</button>`).join("")}<div id="av" aria-live="polite"></div>`);

@@ -31,11 +31,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-
 .btn.alt{background:none;color:var(--brown);border:2px solid var(--brown)}
 .pic{display:block;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#f7efe1;border:1px solid var(--line)}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.va{border-left:5px solid var(--ochre);background:var(--soft);border-radius:0 14px 14px 0;padding:12px 16px;margin:8px 0 18px;font:700 1.2rem/1.35 Georgia,serif}.va .pt,.avis .pt{display:block}.va .pt{font:italic 400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin-top:4px}.avis .pt{font-size:.95rem}
 .passos{padding-left:1.3em;margin:10px 0}.passos li{margin:0 0 12px}.passos li::marker{font-weight:700;color:var(--ochre)}.passos .pt{display:block;font-size:.95rem}
 .klab{margin:8px 0 4px;text-align:center}.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.keys button{min-width:0;height:42px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:0;font-size:1.1rem}
 .box{border-radius:12px;padding:10px 14px;margin-top:12px;background:var(--soft)}.box.ok{background:var(--oks)}.box.bad{background:var(--bads)}
 .box p{margin:4px 0}
-.tag{display:inline-block;font-size:.78rem;font-weight:700;border:1.5px solid currentColor;border-radius:99px;padding:1px 9px}
 .P{color:var(--p)}.N{color:var(--n)}
 .tiles .used{visibility:hidden}.tiles .out{opacity:.35;border-style:dashed;text-decoration:line-through}
 .sh{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -50,7 +50,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-
 .res table{width:100%;border-collapse:collapse;margin-top:8px}.res td{padding:3px 0;border-top:1px solid var(--line)}.res td:last-child{white-space:nowrap;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .foot{margin-top:24px;font-size:.8rem;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion:reduce){.sh{animation:none}}
-.tag.S{color:var(--brown)}td.S{color:var(--brown)}
+td.S{color:var(--brown)}
 .con{font:700 2rem/1.2 Georgia,serif;color:var(--brown);text-align:center;margin:14px 0;text-wrap:balance}
 .cal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cal button{min-height:78px;border:2px solid var(--line);border-top:7px solid var(--ochre);border-radius:12px;background:var(--panel);padding:8px 10px;text-align:left;min-width:0;display:flex;flex-direction:column;justify-content:flex-start}
 .cal button:last-child{grid-column:1/-1}.cal b{display:block;color:var(--brown)}.cal small{color:var(--muted);display:block}.cal .dins{color:var(--ok);font-weight:700;margin-top:3px;font-size:.85rem}
@@ -229,7 +229,6 @@ const pla = s => s.normalize("NFD").replace(/[\u0300\u0301\u0302\u0308]/g,"").no
 let fets = {}; try { fets = JSON.parse(localStorage.getItem("connectors") || "{}") } catch (e) {}
 const desa = (k, v) => { fets[k] = v; try { localStorage.setItem("connectors", JSON.stringify(fets)) } catch (e) {} };
 const TAG = {P:"Ve del portuguès",N:"Norma del català",S:"Sentit del connector"};
-const tag = t => `<span class="tag ${t}">${TAG[t]}</span>`;
 const pic = k => `<span class="pic"><img src="${IMG[k]}" alt=""></span>`;
 const majus = s => s[0].toUpperCase() + s.slice(1);
 /* La frase d'exemple d'un connector, amb el connector subratllat */
@@ -272,7 +271,9 @@ const so = k => { if (mut) return;
 const botoSo = () => { const b = $(".so"), p = () => { b.textContent = mut ? "🔇" : "🔊"; b.setAttribute("aria-label", mut ? "Activa el so" : "Silencia el so") }; p();
   b.onclick = () => { mut = !mut; desa("mut", mut); p(); so("ok") } };
 /* Explicació abans de cada joc */
-const intro = (t, passos, seg) => { pinta(barra(t) + `<p><b>Com es juga</b> · <span class="pt">Como se joga</span></p><ol class="passos">${passos.map(p => `<li>${p[0]}<span class="pt" lang="pt-BR">${p[1]}</span></li>`).join("")}</ol><button class="btn">Comencem</button>`);
+const bi = (c, t) => t ? `<div class="${c}">${t[0]}<span class="pt" lang="pt-BR">${t[1]}</span></div>` : "";
+const AVIS = ["En qualsevol moment del joc pots clicar a «Teoria» i t'apareixerà una explicació al costat.","A qualquer momento do jogo, você pode clicar em «Teoria» e uma explicação aparecerá ao lado."];
+const intro = (t, de, passos, avis, seg) => { pinta(barra(t) + bi("va", de) + `<p><b>Com es juga</b> · <span class="pt">Como se joga</span></p><ol class="passos">${passos.map(p => `<li>${p[0]}<span class="pt" lang="pt-BR">${p[1]}</span></li>`).join("")}</ol>${bi("box avis", avis)}<button class="btn">Comencem</button>`);
   enrere(); $(".btn").onclick = seg };
 const mostra = e => e.scrollIntoView({block:"nearest"});
 
@@ -314,24 +315,21 @@ function queSon() {
   <button class="btn">Comencem per les famílies</button>`);
   enrere(); $(".btn").onclick = intro1;
 }
-const intro1 = () => intro("Famílies", [
+const intro1 = () => intro("Famílies", ["Es tracta de classificar cada connector segons la seva funció: afegir, oposar, explicar la causa…","Trata-se de classificar cada conector segundo a sua função: acrescentar, opor, explicar a causa…"], [
   ["Llegeix el connector i toca el calaix que li correspon.", "Leia o conector e toque na gaveta certa."],
   ["Després veuràs com es diu en portuguès i una frase d'exemple.", "Depois você vai ver como se diz em português e uma frase de exemplo."],
-  ["Els que fallis tornaran a sortir al final.", "Os que você errar voltam a aparecer no final."]], () => tria("Famílies", FAMILIES, "fam", families, intro1));
-const intro2 = () => intro("Tria'n un", [
+  ["Els que fallis tornaran a sortir al final.", "Os que você errar voltam a aparecer no final."]], ["Aquí no hi ha teoria, perquè et donaria les respostes.","Aqui não há teoria, porque ela entregaria as respostas."], () => tria("Famílies", FAMILIES, "fam", families, intro1));
+const intro2 = () => intro("Tria'n un", ["Es tracta de completar un text amb el connector que dona sentit a cada frase.","Trata-se de completar um texto com o conector que dá sentido a cada frase."], [
   ["Primer llegeix el text sencer, encara que hi hagi buits.", "Primeiro leia o texto inteiro, mesmo com as lacunas."],
   ["Després, tria un connector per a cada buit. Només n'hi ha un de bo.", "Depois, escolha um conector para cada lacuna. Só um está certo."],
-  ["Si falles, et direm per què i d'on ve l'error.", "Se errar, vamos explicar por quê e de onde vem o erro."],
-  ["Si dubtes, toca «Teoria»: la taula dels connectors surt al costat o a sota de l'exercici, i la pots amagar quan vulguis.", "Na dúvida, toque em «Teoria»: a tabela dos conectores aparece ao lado ou embaixo do exercício, e você pode escondê-la quando quiser."]], () => triaText());
-const intro3 = () => intro("Una sola frase", [
+  ["Si falles, et direm per què.", "Se errar, vamos explicar por quê."]], AVIS, () => triaText());
+const intro3 = () => intro("Una sola frase", ["Es tracta d'unir dues frases en una de sola amb un connector.","Trata-se de juntar duas frases em uma só com um conector."], [
   ["Tens dues frases i un connector. Escriu-les en una sola frase.", "Você tem duas frases e um conector. Escreva tudo em uma frase só."],
   ["De vegades has de canviar l'ordre o treure alguna paraula.", "Às vezes é preciso mudar a ordem ou tirar alguma palavra."],
-  ["Si no et surt, demana la frase a trossos i posa'ls en ordre.", "Se não sair, peça a frase em pedaços e coloque-os em ordem."],
-  ["Si dubtes, toca «Teoria»: la taula dels connectors surt al costat o a sota de l'exercici, i la pots amagar quan vulguis.", "Na dúvida, toque em «Teoria»: a tabela dos conectores aparece ao lado ou embaixo do exercício, e você pode escondê-la quando quiser."]], unaFrase);
-const intro4 = () => intro("Endreça la carta", [
+  ["Si no et surt, demana la frase a trossos i posa'ls en ordre.", "Se não sair, peça a frase em pedaços e coloque-os em ordem."]], AVIS, unaFrase);
+const intro4 = () => intro("Endreça la carta", ["Es tracta d'ordenar els paràgrafs d'una carta seguint les pistes dels connectors.","Trata-se de ordenar os parágrafos de uma carta seguindo as pistas dos conectores."], [
   ["Aquesta carta té els paràgrafs desordenats. Toca el que va primer, després el segon, i així fins al final.", "Esta carta está com os parágrafos fora de ordem. Toque no que vem primeiro, depois no segundo, e assim até o fim."],
-  ["Fixa't en els connectors: et diuen què hi havia abans.", "Preste atenção nos conectores: eles mostram o que vinha antes."],
-  ["Si dubtes, toca «Teoria»: la taula dels connectors surt al costat o a sota de l'exercici, i la pots amagar quan vulguis.", "Na dúvida, toque em «Teoria»: a tabela dos conectores aparece ao lado ou embaixo do exercício, e você pode escondê-la quando quiser."]], carta);
+  ["Fixa't en els connectors: et diuen què hi havia abans.", "Preste atenção nos conectores: eles mostram o que vinha antes."]], AVIS, carta);
 function tria(t, L, k, fn, torna) {
   pinta(barra(t) + L.map((x,i) => `<button class="go">${fets[k+i] ? `<span class="fet">✓ ${fets[k+i]}</span>` : ""}<b>${x.nom}</b>${x.sub} · ${x.w ? x.w.length + " connectors" : x.b.length + " buits"}</button>`).join(""));
   enrere(torna); $$(".go").forEach((b,i) => b.onclick = () => fn(i));
@@ -351,7 +349,7 @@ function families(ti) {
     B.forEach((b,j) => b.onclick = () => { B.forEach(x => x.disabled = true); const ok = K[j] === fam; so(ok ? "ok" : "ko"); B[K.indexOf(fam)].classList.add("ok");
       const tg = ca === "doncs" && K[j] === "causa" ? "P" : "S";
       if (ok) { segona ? recup++ : be1++; (dins[fam] = dins[fam] || []).push(ca) } else { b.classList.add("ko"); if (!segona) { rep.push(cua[i]); err[tg]++ } }
-      $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}"><p><b>${ok ? "Molt bé!" : `És de la família «${CALAIXOS[fam][0]}».`}</b>${ok ? "" : ` ${tg === "P" ? "«Pois» pot indicar causa; «doncs», no." : ""} ${tag(tg)}`}</p><p>${exemple(cua[i])}</p><p class="pt" lang="pt-BR">${pt}</p></div><button class="btn">Següent</button>`;
+      $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}"><p><b>${ok ? "Molt bé!" : `És de la família «${CALAIXOS[fam][0]}».`}</b>${ok ? "" : ` ${tg === "P" ? "«Pois» pot indicar causa; «doncs», no." : ""}`}</p><p>${exemple(cua[i])}</p><p class="pt" lang="pt-BR">${pt}</p></div><button class="btn">Següent</button>`;
       $("#av .btn").onclick = seg; mostra($("#av .btn")) }) };
   const seg = () => { i++; if (i < cua.length) return pas();
     if (!segona && rep.length) { segona = true; cua.push(...mix(rep)); return pas() }
@@ -373,7 +371,7 @@ function obreText(ti) {
       B.forEach((b,j) => b.onclick = () => { B.forEach(x => x.disabled = true); const o = O[j], ok = !o[1]; if (oberta) vista++; so(ok ? "ok" : "ko"); B[O.findIndex(x => !x[1])].classList.add("ok");
         r.push(ok); if (!ok) { b.classList.add("ko"); err[o[1]]++; rep.push(g.o[0][0].toLowerCase()) }
         { const t = $(".txt"), y = t.scrollTop; t.innerHTML = omple(T, r); t.scrollTop = y }
-        $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}">${ok ? "<p><b>Molt bé!</b> " + g.ex + "</p>" : `<p>${o[2]} ${tag(o[1])}</p><p><b>${majus(g.o[0][0])}:</b> ${g.ex[0].toLowerCase() + g.ex.slice(1)}</p>`}</div><button class="btn">${i+1 < n ? "Següent" : "El text sencer"}</button>`;
+        $("#av").innerHTML = `<div class="box ${ok ? "ok" : "bad"}">${ok ? "<p><b>Molt bé!</b> " + g.ex + "</p>" : `<p>${o[2]}</p><p><b>${majus(g.o[0][0])}:</b> ${g.ex[0].toLowerCase() + g.ex.slice(1)}</p>`}</div><button class="btn">${i+1 < n ? "Següent" : "El text sencer"}</button>`;
         $("#av .btn").onclick = () => { ++i < n ? pas() : sencer() }; mostra($("#av .btn")) }) };
     const sencer = () => { pinta(barra(T.nom) + `<div class="ill">${pic(T.img)}</div><p class="txt">${omple(T, r)}</p><p class="mut">En vermell, els que has fallat. Llegeix-lo en veu alta: també et servirà per a l'oral.</p><button class="btn">Resultats</button>`); enrere(triaText, true); $(".btn").onclick = fi };
     const fi = () => { const b = r.filter(x => x).length; desa("t-" + T.id, `${b} de ${n}`);
@@ -397,11 +395,11 @@ function unaFrase() {
       if (bones.includes(v)) { errors ? segon++ : prim++; if (accent) acc++; so("ok"); return sol(q, errors ? "Ara sí!" : "Molt bé!", v) }
       if (bones.some(b => pla(b) === pla(v))) { if (accent) { errors ? segon++ : prim++; acc++; so("ok"); return sol(q, "La sabies, només ballava un accent.", v) }
         accent = true; err.N++; so("mig");
-        return diu("", `<b>Gairebé!</b> La frase és bona. Mira els accents. ${tag("N")}`) }
+        return diu("", `<b>Gairebé!</b> La frase és bona. Mira els accents.`) }
       errors++; so("ko");
       const x = [...q.r, ...FORMES].find(x => x[0].test(v)), falta = !pla(v).includes(pla(q.c).replace(/ de$/, ""));
       const [tg, m] = x ? [x[1], x[2]] : falta ? ["S", `Hi falta el connector: «${q.c}».`] : ["N", "El connector hi és, però la frase encara no quadra. Copia bé les paraules i mira l'ordre."];
-      err[tg]++; diu("bad", `${m} ${tag(tg)}${errors > 1 ? "</p><p>Si vols, demana la frase a trossos." : ""}`) } };
+      err[tg]++; diu("bad", `${m}${errors > 1 ? "</p><p>Si vols, demana la frase a trossos." : ""}`) } };
   const trossos = q => { const B0 = mix(q.t[0]), fet = []; let e2 = 0;
     pinta(cap(q) + `<div class="linia" aria-live="polite"></div><div class="tiles">${B0.map(x => `<button>${x}</button>`).join("")}</div><div id="av" aria-live="polite"><div class="box"><p>Toca els trossos en ordre.</p></div></div>`);
     enrere(intro3, true);
