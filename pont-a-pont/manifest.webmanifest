@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Pont a pont",
+  "short_name": "Pont a pont",
+  "description": "Cinc minuts de català cada dia.",
+  "lang": "ca",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7efe1",
+  "theme_color": "#f7efe1",
+  "icons": [
+    {"src": "icona-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icona-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icona-retallable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
